@@ -1,5 +1,5 @@
 /* ============================================================================
-   Card showcase patterns (used by card.html)
+   Shared card component patterns
    ============================================================================ */
 
 /* Profile / team member card */
@@ -226,47 +226,6 @@ body.app .pricing-card__features li i {
     font-size: 12px;
     flex-shrink: 0;
 }
-
-/* Notification / status card */
-body.app .notice-card {
-    display: flex;
-    gap: 14px;
-    padding: 18px 20px;
-}
-body.app .notice-card__icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 16px;
-}
-body.app .notice-card__body { flex: 1; min-width: 0; }
-body.app .notice-card__title {
-    font-family: var(--m-font);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--m-text);
-    margin: 0 0 4px;
-}
-body.app .notice-card__text {
-    font-family: var(--m-font);
-    font-size: 13px;
-    color: var(--m-text-muted);
-    line-height: 1.5;
-    margin: 0;
-}
-body.app .notice-card__actions {
-    display: inline-flex;
-    gap: 8px;
-    margin-top: 10px;
-}
-body.app .notice-card--info    .notice-card__icon { background: var(--m-c1-soft); color: var(--m-c1); }
-body.app .notice-card--success .notice-card__icon { background: var(--m-success-soft); color: var(--m-success); }
-body.app .notice-card--warning .notice-card__icon { background: var(--m-warning-soft); color: var(--m-warning); }
-body.app .notice-card--danger  .notice-card__icon { background: var(--m-danger-soft); color: var(--m-danger); }
 
 /* List-group card */
 body.app .card-list {

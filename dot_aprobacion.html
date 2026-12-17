@@ -1,0 +1,63 @@
+<section class="m-card ransa-dot-module" data-dot-module="aprobacion" aria-labelledby="dot-aprobacion-title">
+  <div class="m-card__header d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+    <div>
+      <h2 class="m-card__title fs-5 fw-bold mb-1" id="dot-aprobacion-title">
+        <i class="fa-solid fa-clipboard-check text-primary me-2" aria-hidden="true"></i>4. Aprobación de Dotación
+      </h2>
+      <p class="m-card__subtitle text-muted mb-0 small">Valida tallas y observaciones. Al aprobar, pasarás directo al módulo de firma electrónica.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2" id="aprob-kpis">
+      <span class="badge approval-kpi approval-kpi--pending" id="kpi-pendientes">0 Pendientes</span>
+      <span class="badge approval-kpi approval-kpi--approved" id="kpi-aprobadas">0 Aprobadas</span>
+      <span class="badge approval-kpi approval-kpi--rejected" id="kpi-rechazadas">0 Rechazadas</span>
+    </div>
+  </div>
+
+  <div class="approval-toolbar mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label small fw-bold text-warning-emphasis mb-1" for="aprob-search">Filtrar colaborador o elemento</label>
+        <div class="input-group input-group-sm">
+          <span class="input-group-text approval-search-addon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+          <input class="form-control approval-search-input" id="aprob-search" type="search" placeholder="Ingrese documento, nombre o elemento...">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-bold mb-1" for="aprob-estado-filter">Estado</label>
+        <select class="form-select form-select-sm" id="aprob-estado-filter">
+          <option value="Pendiente" selected>Pendiente</option>
+          <option value="Aprobado">Aprobado</option>
+          <option value="Rechazado">Rechazado</option>
+          <option value="Todos">Todos</option>
+        </select>
+      </div>
+      <div class="col-md-3 text-md-end">
+        <button class="btn btn-sm btn-outline-primary" id="btn-refresh-aprobaciones" type="button">
+          <i class="fa-solid fa-rotate-right me-1" aria-hidden="true"></i>Actualizar lista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="table align-middle approval-table" id="tabla-aprobaciones">
+        <thead>
+          <tr>
+            <th>Colaborador</th>
+            <th>Cédula</th>
+            <th>Centro de costo</th>
+            <th>Solicitud y elementos</th>
+            <th>Estado</th>
+            <th>Observaciones</th>
+            <th>Motivo de rechazo</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-aprobaciones"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-3" id="form-message" role="status" aria-live="polite"></div>
+</section>

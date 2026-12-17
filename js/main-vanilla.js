@@ -1005,75 +1005,27 @@ function initToastSystem() {
 }
 
 // ---------------------------------------------------------------------------
-// Buscador de comandos: abre con Cmd+K o Ctrl+K, navega con flechas,
+// Buscador de roles principales: abre con Cmd+K o Ctrl+K, navega con flechas,
 // ejecuta con Enter y se cierra con Escape o al pulsar fuera.
 // ---------------------------------------------------------------------------
 function initCommandPalette() {
-  const COMMANDS = [
-    { section: 'Pages', title: 'Dashboard',         sub: 'Main overview',           href: 'index.html',     icon: 'fa-tachometer-alt' },
-    { section: 'Pages', title: 'Sales pipeline',    sub: 'Index 2',                 href: 'index2.html',    icon: 'fa-handshake' },
-    { section: 'Pages', title: 'Marketing analytics', sub: 'Index 3',               href: 'index3.html',    icon: 'fa-chart-line' },
-    { section: 'Pages', title: 'Projects',          sub: 'Index 4',                 href: 'index4.html',    icon: 'fa-folder-open' },
-    { section: 'Pages', title: 'Charts',            sub: 'Visualisation showcase',  href: 'chart.html',     icon: 'fa-chart-bar' },
-    { section: 'Pages', title: 'Tables',            sub: 'Data tables',             href: 'table.html',     icon: 'fa-table' },
-    { section: 'Pages', title: 'Forms',             sub: 'Inputs and validation',   href: 'form.html',      icon: 'fa-square-check' },
-    { section: 'Pages', title: 'Calendar',          sub: 'FullCalendar demo',       href: 'calendar.html',  icon: 'fa-calendar' },
-    { section: 'Pages', title: 'Maps',              sub: 'Leaflet maps',            href: 'map.html',       icon: 'fa-map-location-dot' },
-    { section: 'Pages', title: 'Inbox',             sub: 'Email + tasks',           href: 'inbox.html',     icon: 'fa-inbox' },
-    { section: 'Pages', title: 'Kanban board',      sub: 'Drag-and-drop tasks',     href: 'kanban.html',    icon: 'fa-columns' },
-    { section: 'Pages', title: 'Profile & settings', sub: 'Account preferences',    href: 'profile.html',   icon: 'fa-user-gear' },
-    { section: 'Pages', title: 'Pricing',           sub: 'Marketing pricing page',  href: 'pricing.html',   icon: 'fa-tag' },
-    { section: 'Pages', title: 'Invoice',           sub: 'Sample invoice',          href: 'invoice.html',   icon: 'fa-file-invoice' },
-    { section: 'Pages', title: 'Notifications',     sub: 'Activity log',            href: 'notifications.html', icon: 'fa-bell' },
-    { section: 'Pages', title: 'Documentation',     sub: 'Quick-start guide',       href: 'docs.html',      icon: 'fa-book' },
-    { section: 'Pages', title: 'Setup wizard',      sub: 'Multi-step form',         href: 'wizard.html',    icon: 'fa-list-ol' },
-    { section: 'Pages', title: 'Data table',        sub: 'Sortable, filterable',    href: 'data-table.html', icon: 'fa-table-list' },
-    { section: 'Components', title: 'Buttons',      sub: 'Showcase',                href: 'button.html',    icon: 'fa-square' },
-    { section: 'Components', title: 'Cards',        sub: 'Card patterns',           href: 'card.html',      icon: 'fa-id-card' },
-    { section: 'Components', title: 'Modals',       sub: 'Dialog showcase',         href: 'modal.html',     icon: 'fa-window-restore' },
-    { section: 'Components', title: 'Alerts',       sub: 'Inline alert variants',   href: 'alert.html',     icon: 'fa-bell' },
-    { section: 'Components', title: 'Badges',       sub: 'Pill labels',             href: 'badge.html',     icon: 'fa-tag' },
-    { section: 'Components', title: 'Tabs',         sub: 'Tab navigation',          href: 'tab.html',       icon: 'fa-window-maximize' },
-    { section: 'Components', title: 'Switches',     sub: 'Toggles',                 href: 'switch.html',    icon: 'fa-toggle-on' },
-    { section: 'Components', title: 'Progress bars', sub: 'Progress indicators',    href: 'progress-bar.html', icon: 'fa-tasks' },
-    { section: 'Components', title: 'Typography',   sub: 'Type scale',              href: 'typo.html',      icon: 'fa-font' },
-    { section: 'Components', title: 'Font Awesome', sub: 'Icon set',                href: 'fontawesome.html', icon: 'fa-icons' },
-    { section: 'Actions', title: 'Show success toast', sub: 'Demo a notification',  action: () => window.toast.success('Saved successfully'), icon: 'fa-circle-check' },
-    { section: 'Actions', title: 'Show error toast',   sub: 'Demo an error',        action: () => window.toast.error('Something went wrong'),  icon: 'fa-circle-xmark' },
-  ];
-
   function getCommands() {
     const roleCommands = [];
-    const appCommands = [];
     document.querySelectorAll('.menu-sidebar .navbar__list > li').forEach((item) => {
       const roleLink = item.querySelector('.js-arrow');
       if (!roleLink) return;
 
-      const roleName = (roleLink.textContent || '').trim();
       roleCommands.push({
-        section: 'Módulos',
-        title: roleName,
-        sub: 'Ver módulo y sus aplicaciones',
+        section: 'Roles principales',
+        title: (roleLink.textContent || '').trim(),
         icon: 'fa-folder-open',
         action: () => {
           if (!roleLink.classList.contains('open')) roleLink.click();
           roleLink.scrollIntoView({ block: 'nearest' });
         }
       });
-
-      item.querySelectorAll('.navbar__sub-list [data-app-url]').forEach((link) => {
-        const url = link.getAttribute('data-app-url');
-        if (!url) return;
-        appCommands.push({
-          section: 'Aplicaciones',
-          title: (link.textContent || '').trim(),
-          sub: `Módulo: ${roleName}`,
-          fragment: url,
-          icon: 'fa-layer-group'
-        });
-      });
     });
-    return [...COMMANDS, ...roleCommands, ...appCommands];
+    return roleCommands;
   }
 
   let overlay, input, results, activeIndex = 0, currentList = [];
@@ -1082,12 +1034,12 @@ function initCommandPalette() {
     overlay.className = 'cmdk-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Command palette');
+    overlay.setAttribute('aria-label', 'Búsqueda de roles principales');
     overlay.innerHTML = `
       <div class="cmdk-panel">
         <div class="cmdk-input-wrap">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input class="cmdk-input" type="text" placeholder="Buscar roles, módulos o acciones…" aria-label="Buscar">
+          <input class="cmdk-input" type="text" placeholder="Buscar roles principales…" aria-label="Buscar roles principales">
           <kbd class="cmdk-hint">esc</kbd>
         </div>
         <ul class="cmdk-results" role="listbox"></ul>
@@ -1108,9 +1060,7 @@ function initCommandPalette() {
   function render(query) {
     const q = (query || '').trim().toLowerCase();
     const commands = getCommands();
-    const filtered = q
-      ? commands.filter(c => (c.title + ' ' + (c.sub || '')).toLowerCase().includes(q))
-      : commands;
+    const filtered = q ? commands.filter(c => c.title.toLowerCase().includes(q)) : commands;
     currentList = filtered;
     activeIndex = 0;
     if (!filtered.length) {
@@ -1133,7 +1083,6 @@ function initCommandPalette() {
               <span class="cmdk-item__icon"><i class="fa-solid ${c.icon}" aria-hidden="true"></i></span>
               <div class="cmdk-item__body">
                 <div class="cmdk-item__title">${escapeHtml(c.title)}</div>
-                ${c.sub ? `<div class="cmdk-item__sub">${escapeHtml(c.sub)}</div>` : ''}
               </div>
               <span class="cmdk-item__meta">${c.section}</span>
             </a>

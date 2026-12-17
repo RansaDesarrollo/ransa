@@ -1,0 +1,67 @@
+<section class="m-card ransa-dot-module" data-dot-module="acta" aria-labelledby="dot-acta-title">
+  <div class="m-card__header d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom no-print">
+    <div>
+      <h2 class="m-card__title fs-5 fw-bold mb-1" id="dot-acta-title">
+        <i class="fa-solid fa-file-signature text-primary me-2" aria-hidden="true"></i>5. Firma Electrónica y Acta de Entrega
+      </h2>
+      <p class="m-card__subtitle text-muted mb-0 small">Filtra el colaborador, captura la firma electrónica y genera o imprime su acta oficial.</p>
+    </div>
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="active-colab-badge">Sin colaborador seleccionado</span>
+  </div>
+
+  <!-- Filtro de colaboradores existentes (sin lista desplegable) -->
+  <div class="colab-picker mb-3 no-print" data-colab-picker>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <label class="form-label small fw-semibold mb-0" for="picker-search-acta">Filtrar colaborador para el Acta (nombre o cédula)</label>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-picker-clear>Limpiar selección</button>
+    </div>
+    <div class="input-group input-group-sm">
+      <span class="input-group-text"><i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i></span>
+      <input class="form-control" id="picker-search-acta" type="search" data-picker-input placeholder="Escribe nombre o cédula para cargar su acta...">
+    </div>
+    <div class="colab-picker__results" data-picker-results hidden></div>
+  </div>
+
+  <article class="acta-entrega module-card mb-3" id="acta-documento">
+    <div class="acta-entrega__top">
+      <img src="images/brand/ransa-wide.png" alt="RANSA" class="acta-entrega__logo">
+      <button class="btn btn-outline-dark btn-sm no-print" id="btn-imprimir-acta" type="button" title="Imprimir Acta"><i class="fa-solid fa-print fa-lg"></i> Imprimir</button>
+    </div>
+    <h3 class="acta-entrega__title">ACTA DE ENTREGA</h3>
+    <div class="acta-entrega__fields">
+      <div class="acta-field"><span class="acta-field__label">NOMBRE:</span><span id="acta-nombre">—</span></div>
+      <div class="acta-field"><span class="acta-field__label">CEDULA:</span><span id="acta-cedula">—</span></div>
+      <div class="acta-field"><span class="acta-field__label">TALLAS:</span><span id="acta-tallas">—</span></div>
+      <div><div class="acta-field__label">DOTACION DE LEY:</div><div class="acta-section__sublabel">ELEMENTOS ENTREGADOS:</div><ul class="acta-items-list" id="acta-ley-list"></ul></div>
+      <div><div class="acta-field__label">DOTACION EPP:</div><div class="acta-section__sublabel">ELEMENTOS ENTREGADOS:</div><ul class="acta-items-list" id="acta-epp-list"></ul></div>
+      <div><div class="acta-field__label">FIRMA COLABORADOR:</div><div class="acta-firma-box" id="acta-firma-preview"><span class="text-muted small">Pendiente de firma electrónica</span></div></div>
+      <div class="acta-field"><span class="acta-field__label">FECHA ENTREGADO:</span><span id="acta-fecha">Pendiente de firma</span></div>
+      <div class="acta-field" id="acta-numero-wrap" hidden><span class="acta-field__label">ENTREGA N°:</span><span id="acta-numero-entrega">—</span></div>
+    </div>
+    <div class="acta-entrega__footer no-print">
+      <button class="btn btn-outline-success btn-sm" id="btn-volver-aprobacion" type="button"><i class="fa-solid fa-arrow-left me-1"></i>Volver a Aprobación</button>
+    </div>
+  </article>
+
+  <div class="module-card p-3 no-print">
+    <h3 class="module-card__title mb-2">Firma electrónica</h3>
+    <canvas id="canvasFirma" aria-label="Área para dibujar la firma"></canvas>
+    <div class="firma-botones">
+      <button class="firma-btn" id="limpiar" type="button">Limpiar</button>
+      <button class="firma-btn" id="descargar" type="button">Descargar</button>
+      <button class="firma-btn" id="guardar" type="button">Guardar</button>
+      <button class="btn btn-primary ms-auto" id="btn-firmar-acta" type="button">Firmar y Generar Acta</button>
+    </div>
+    <div class="firma-mensaje" id="mensaje" role="status"></div>
+    <div class="firma-resultado" id="resultado" hidden></div>
+    <input id="idFirmaGuardada" name="firma_id" type="hidden">
+    <div class="firma-formulario" id="firmaFormulario" hidden><img id="imagenFirmaGuardada" alt="Firma guardada"></div>
+    <div class="firmas-guardadas">
+      <div class="encabezado-firmas"><h3>Firmas guardadas</h3><button class="firma-btn" id="actualizarFirmas" type="button">Actualizar lista</button></div>
+      <div id="listaFirmas" class="lista-firmas"></div>
+      <div id="verificacionFirma" class="verificacion-firma" hidden></div>
+    </div>
+  </div>
+
+  <div class="mt-3 no-print" id="form-message" role="status" aria-live="polite"></div>
+</section>

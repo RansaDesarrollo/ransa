@@ -10,8 +10,8 @@ body.app {
   --m-bg: #f5f7f5;
   --m-surface: #ffffff;
   --m-surface-2: #f7faf8;
-  --m-sidebar: #123b27;
-  --m-sidebar-soft: #1b5135;
+  --m-sidebar: #184632;
+  --m-sidebar-soft: #22543a;
   /* Borders + dividers */
   --m-border: #e4e7ec;
   --m-border-soft: #eef0f3;
@@ -145,7 +145,7 @@ body.app .navbar-sidebar .navbar__list > li > a {
   gap: 12px;
   padding: 9px 12px;
   margin: 2px 0;
-  color: #cbd5e1; /* slate-300 — ~7.4:1 on #0f172a */
+  color: #ffffff;
   border-radius: var(--m-radius-sm);
   font-size: 13.5px;
   font-weight: 500;
@@ -160,7 +160,7 @@ body.app .navbar-sidebar .navbar__list > li > a {
 body.app .navbar-sidebar .navbar__list > li > a > i {
   width: 18px;
   font-size: 15px;
-  color: #94a3b8; /* slate-400 */
+  color: rgba(255, 255, 255, 0.88);
   text-align: center;
   margin-right: 0; /* override legacy 19px */
   flex-shrink: 0;
@@ -168,23 +168,23 @@ body.app .navbar-sidebar .navbar__list > li > a > i {
 }
 
 body.app .navbar-sidebar .navbar__list > li > a:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
 
 body.app .navbar-sidebar .navbar__list > li > a:hover > i {
-  color: #e2e8f0;
+  color: #ffffff;
 }
 
 /* Active item — brand-blue pill background + accent rail on the left. */
 body.app .navbar-sidebar .navbar__list > li.active > a {
-  background: rgba(var(--m-accent-rgb), 0.2);
+  background: rgba(0, 0, 0, 0.14);
   color: #ffffff;
   font-weight: 600;
 }
 
 body.app .navbar-sidebar .navbar__list > li.active > a > i {
-  color: #93b4ec; /* light wash of the brand blue */
+  color: #ffffff;
 }
 
 body.app .navbar-sidebar .navbar__list > li.active > a::before {
@@ -194,7 +194,7 @@ body.app .navbar-sidebar .navbar__list > li.active > a::before {
   top: 6px;
   bottom: 6px;
   width: 3px;
-  background: var(--m-accent);
+  background: rgba(255, 255, 255, 0.92);
   border-radius: 0 2px 2px 0;
 }
 
@@ -212,13 +212,13 @@ body.app .navbar-sidebar .navbar__list > li.has-sub > a.js-arrow::after {
   top: 50%;
   transform: translateY(-50%);
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.84);
   transition: transform 200ms ease, color 120ms ease;
 }
 
 body.app .navbar-sidebar .navbar__list > li.has-sub > a.js-arrow.open::after {
   transform: translateY(-50%) rotate(180deg);
-  color: #cbd5e1;
+  color: #ffffff;
 }
 
 /* Sub-list — properly nested with an indent guide rail, no awkward 34px
@@ -238,7 +238,7 @@ body.app .navbar-sidebar .navbar__list .navbar__sub-list::before {
   top: 4px;
   bottom: 6px;
   width: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li {
@@ -250,7 +250,7 @@ body.app .navbar-sidebar .navbar__list .navbar__sub-list li a {
   display: block;
   padding: 6px 12px; /* override legacy 11.5px 0 */
   font-size: 13px;
-  color: #94a3b8; /* slate-400 */
+  color: rgba(255, 255, 255, 0.9);
   border-radius: var(--m-radius-sm);
   text-decoration: none;
   margin: 1px 0;
@@ -259,13 +259,13 @@ body.app .navbar-sidebar .navbar__list .navbar__sub-list li a {
 }
 
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li a:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
 
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li.active > a,
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li > a.active {
-  background: rgba(var(--m-accent-rgb), 0.14);
+  background: rgba(0, 0, 0, 0.14);
   color: #ffffff;
 }
 
@@ -274,7 +274,7 @@ body.app .navbar-sidebar .nav-group-label {
   padding: 14px 12px 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.86);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -1213,7 +1213,7 @@ body.app .menu-sidebar .logo .logo-text {
   /* Hover — subtle; clearly distinct from the filled active state. */
   body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li:not(.active) > a:hover,
   body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li:not(.active) > a:focus-visible {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
   }
   body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li:not(.active) > a:hover > i,
@@ -1222,7 +1222,7 @@ body.app .menu-sidebar .logo .logo-text {
   }
   /* Active — flat brand-blue pill, no glow shadow. */
   body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li.active > a {
-    background: var(--m-accent);
+    background: rgba(0, 0, 0, 0.16);
     color: #ffffff;
     box-shadow: none;
   }
@@ -1789,6 +1789,40 @@ body.app.auth-page {
   padding: 24px 16px;
 }
 
+body.app.auth-page.login-page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: #0c2b1d;
+  justify-content: center;
+}
+
+body.app.auth-page.login-page::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background: url("../images/brand/login-background.jpg") center/cover no-repeat;
+  pointer-events: none;
+}
+
+body.app.auth-page.login-page::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background: rgba(8, 30, 20, 0.16);
+  pointer-events: none;
+}
+
+body.app.auth-page.login-page .login-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
 body.app.auth-page .page-wrapper,
 body.app.auth-page .page-content--bge5,
 body.app.auth-page .container {
@@ -1814,6 +1848,11 @@ body.app.auth-page .login-content {
   padding: 30px;
 }
 
+body.app.auth-page.login-page .login-content {
+  width: 100%;
+  padding: 38px;
+}
+
 body.app.auth-page .auth-brand-wrapper {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -1827,10 +1866,14 @@ body.app.auth-page .auth-brand-badge {
   grid-row: 1/span 2;
   width: 44px;
   height: 44px;
-  object-fit: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: none;
+  background: var(--m-accent);
+  color: #fff;
+  font-size: 21px;
+  font-weight: 800;
 }
 
 body.app.auth-page .auth-brand-letter {
@@ -1847,7 +1890,8 @@ body.app.auth-page .auth-brand-title {
 body.app.auth-page .auth-brand-subtitle {
   color: #64748b;
   margin: 2px 0 0;
-  font-size: 12.5px;
+  font-size: 10px;
+  line-height: 1.35;
 }
 
 body.app.auth-page .form-control,
@@ -2169,6 +2213,12 @@ body.app.auth-page .login-logo {
   display: none;
 }
 
+@media (max-width: 767.98px) {
+  body.app.auth-page.login-page .login-content {
+    max-width: 440px;
+    padding: 28px;
+  }
+}
 /* ============================================================================
    Modernization of vintage component classes
    These rules tame legacy class names so existing markup looks modern even
@@ -3545,251 +3595,6 @@ body.app main .section__content--p30 {
 }
 
 /* ============================================================================
-   Project list (used by index4.html)
-   ============================================================================ */
-body.app .project-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-body.app .project-list > li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 16px;
-  row-gap: 8px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--m-divider);
-  align-items: center;
-}
-
-body.app .project-list > li:last-child {
-  border-bottom: 0;
-}
-
-body.app .project-list__title {
-  font-family: var(--m-font);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--m-text);
-  line-height: 1.3;
-}
-
-body.app .project-list__meta {
-  font-family: var(--m-font);
-  font-size: 12px;
-  color: var(--m-text-faint);
-  margin-top: 2px;
-  display: block;
-}
-
-body.app .project-list__avatars {
-  display: inline-flex;
-  align-items: center;
-}
-
-body.app .project-list__avatars img {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid var(--m-surface);
-  margin-left: -6px;
-  object-fit: cover;
-  background: var(--m-surface-2);
-}
-
-body.app .project-list__avatars img:first-child {
-  margin-left: 0;
-}
-
-body.app .project-list__bar {
-  grid-column: 1/span 2;
-  height: 4px;
-  background: var(--m-divider);
-  border-radius: 999px;
-  overflow: hidden;
-  position: relative;
-}
-
-body.app .project-list__bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: var(--pct, 0%);
-  background: var(--m-accent);
-  border-radius: inherit;
-}
-
-body.app .project-list__bar--success::after {
-  background: var(--m-success);
-}
-
-body.app .project-list__bar--warning::after {
-  background: var(--m-warning);
-}
-
-body.app .project-list__bar--danger::after {
-  background: var(--m-danger);
-}
-
-body.app .deadline-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-body.app .deadline-list > li {
-  display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--m-divider);
-}
-
-body.app .deadline-list > li:last-child {
-  border-bottom: 0;
-}
-
-body.app .deadline-list__date {
-  flex: 0 0 44px;
-  text-align: center;
-  background: var(--m-accent-soft);
-  color: var(--m-accent);
-  border-radius: var(--m-radius-sm);
-  padding: 6px 0;
-  font-family: var(--m-font);
-  line-height: 1;
-}
-
-body.app .deadline-list__date strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
-
-body.app .deadline-list__date span {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 500;
-}
-
-body.app .deadline-list__body {
-  flex: 1;
-  min-width: 0;
-}
-
-body.app .deadline-list__title {
-  font-family: var(--m-font);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--m-text);
-  margin: 2px 0 2px;
-  line-height: 1.3;
-}
-
-body.app .deadline-list__project {
-  font-family: var(--m-font);
-  font-size: 12px;
-  color: var(--m-text-faint);
-}
-
-/* Team availability list */
-body.app .team-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-body.app .team-list > li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--m-divider);
-}
-
-body.app .team-list > li:last-child {
-  border-bottom: 0;
-}
-
-body.app .team-list__avatar {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-}
-
-body.app .team-list__avatar img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-body.app .team-list__status {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid var(--m-surface);
-}
-
-body.app .team-list__status--online {
-  background: var(--m-success);
-}
-
-body.app .team-list__status--away {
-  background: var(--m-warning);
-}
-
-body.app .team-list__status--busy {
-  background: var(--m-danger);
-}
-
-body.app .team-list__status--offline {
-  background: var(--m-text-faint);
-}
-
-body.app .team-list__name {
-  flex: 1;
-  min-width: 0;
-  font-family: var(--m-font);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--m-text);
-}
-
-body.app .team-list__role {
-  display: block;
-  font-size: 11.5px;
-  color: var(--m-text-faint);
-  font-weight: 400;
-  margin-top: 1px;
-}
-
-body.app .team-list__badge {
-  font-family: var(--m-font);
-  font-size: 11px;
-  color: var(--m-text-faint);
-  text-transform: capitalize;
-}
-
-/* Donut chart wrapper for marketing dashboard */
-body.app .donut-wrap {
-  height: 260px;
-  position: relative;
-}
-
-/* Page-header subtitle on dashboard variants — slight tweak so the date chip
-   on the right doesn't overlap on narrow widths. */
-body.app .page-header h1 + .subtitle {
-  white-space: normal;
-}
-
-/* ============================================================================
    Bootstrap form components — modernised under app theme
    Used by form.html plus any page using Bootstrap's `.card`, `.form-control`,
    `.btn` etc. Brings them in line with the m-card / m-btn aesthetic.
@@ -4418,19 +4223,6 @@ body.app .legend-dot {
   height: 12px;
   border-radius: 4px;
   flex-shrink: 0;
-}
-
-/* FullCalendar 7 — app theme.
-   v7 generates hashed class names, so there is nothing stable to target here.
-   Colors are rebound via the theme's --fc-classic-* custom properties in
-   src/pug/partials/content/calendar.styles.html. Only layout-level rules that
-   sit OUTSIDE the calendar's own markup belong in this file. */
-body.app .calendar-container {
-  padding: 4px;
-}
-
-body.app .fc {
-  font-family: var(--m-font);
 }
 
 /* ============================================================================
@@ -5081,71 +4873,6 @@ body.app .pricing-card__features li i {
   flex-shrink: 0;
 }
 
-/* Notification / status card */
-body.app .notice-card {
-  display: flex;
-  gap: 14px;
-  padding: 18px 20px;
-}
-
-body.app .notice-card__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 16px;
-}
-
-body.app .notice-card__body {
-  flex: 1;
-  min-width: 0;
-}
-
-body.app .notice-card__title {
-  font-family: var(--m-font);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--m-text);
-  margin: 0 0 4px;
-}
-
-body.app .notice-card__text {
-  font-family: var(--m-font);
-  font-size: 13px;
-  color: var(--m-text-muted);
-  line-height: 1.5;
-  margin: 0;
-}
-
-body.app .notice-card__actions {
-  display: inline-flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-body.app .notice-card--info .notice-card__icon {
-  background: var(--m-c1-soft);
-  color: var(--m-c1);
-}
-
-body.app .notice-card--success .notice-card__icon {
-  background: var(--m-success-soft);
-  color: var(--m-success);
-}
-
-body.app .notice-card--warning .notice-card__icon {
-  background: var(--m-warning-soft);
-  color: var(--m-warning);
-}
-
-body.app .notice-card--danger .notice-card__icon {
-  background: var(--m-danger-soft);
-  color: var(--m-danger);
-}
-
 /* List-group card */
 body.app .card-list {
   list-style: none;
@@ -5343,10 +5070,6 @@ body.app .accent-card--danger {
   body.app .pricing-card--featured {
     box-shadow: var(--m-shadow-xs);
   }
-  /* Cover-image cards — shorter cover image on phones */
-  body.app .cover-card__image {
-    height: 140px;
-  }
   /* Inbox — stats can wrap freely */
   body.app .inbox-stat {
     flex: 1 1 calc(50% - 6px);
@@ -5473,10 +5196,7 @@ body.app .accent-card--danger {
     padding: 10px 12px;
     column-gap: 8px;
   }
-  /* Profile / pricing / cover cards — full-width */
-  body.app .profile-card {
-    padding: 20px 16px;
-  }
+  /* Wizard pricing cards — full-width */
   body.app .pricing-card {
     padding: 22px 16px;
   }
@@ -5512,9 +5232,6 @@ body.app .accent-card--danger {
     font-size: 10.5px;
     margin-bottom: 6px;
   }
-  /* Calendar — FullCalendar 7 handles its own responsive toolbar collapsing.
-     The v6 .fc-toolbar / .fc-toolbar-title overrides that used to live here
-     targeted class names that no longer exist in v7. */
 }
 /* ---------- Very narrow phones (< 380px) ------------------------------- */
 @media (max-width: 379.98px) {
@@ -6422,7 +6139,7 @@ body.app .skeleton-row:last-child {
 }
 
 /* ============================================================================
-   Error / status pages (404, 500, maintenance)
+   Maintenance status page
    ============================================================================ */
 body.app.error-page {
   background: linear-gradient(135deg, #e7f5ec 0%, #f4f6fa 50%, #fff3df 100%);
@@ -6595,509 +6312,6 @@ body.app .notif-row__sub {
   margin: 0;
 }
 
-/* ============================================================================
-   Kanban board
-   ============================================================================ */
-body.app .kanban-board {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 4px 4px 16px;
-  -webkit-overflow-scrolling: touch;
-}
-
-body.app .kanban-col {
-  flex: 0 0 320px;
-  min-width: 280px;
-  max-width: 360px;
-  background: var(--m-surface-2);
-  border: 1px solid var(--m-border);
-  border-radius: var(--m-radius);
-  display: flex;
-  flex-direction: column;
-  max-height: calc(100vh - 220px);
-}
-
-body.app .kanban-col__header {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--m-divider);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-body.app .kanban-col__title {
-  font-family: var(--m-font);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--m-text);
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-body.app .kanban-col__count {
-  background: var(--m-divider);
-  color: var(--m-text-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 1px 8px;
-  border-radius: 999px;
-}
-
-body.app .kanban-col__rail {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-body.app .kanban-col__rail--backlog {
-  background: var(--m-text-faint);
-}
-
-body.app .kanban-col__rail--progress {
-  background: var(--m-accent);
-}
-
-body.app .kanban-col__rail--review {
-  background: var(--m-warning);
-}
-
-body.app .kanban-col__rail--done {
-  background: var(--m-success);
-}
-
-body.app .kanban-col__list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-body.app .kanban-col__list.is-drop-target {
-  background: rgba(var(--m-accent-rgb), 0.06);
-}
-
-body.app .kanban-col__add {
-  padding: 10px 12px;
-  border-top: 1px solid var(--m-divider);
-}
-
-body.app .kanban-col__add button {
-  width: 100%;
-  border: 1px dashed var(--m-border);
-  background: transparent;
-  color: var(--m-text-muted);
-  padding: 8px;
-  border-radius: 8px;
-  font-family: var(--m-font);
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-body.app .kanban-col__add button:hover {
-  border-color: var(--m-accent);
-  color: var(--m-accent);
-}
-
-body.app .kanban-card {
-  background: var(--m-surface);
-  border: 1px solid var(--m-border);
-  border-radius: 8px;
-  padding: 12px;
-  cursor: grab;
-  box-shadow: var(--m-shadow-xs);
-  transition: box-shadow 120ms ease, transform 120ms ease;
-}
-
-body.app .kanban-card:hover {
-  box-shadow: var(--m-shadow-sm);
-}
-
-body.app .kanban-card.is-dragging {
-  opacity: 0.4;
-  cursor: grabbing;
-}
-
-body.app .kanban-card__labels {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 8px;
-}
-
-body.app .kanban-card__label {
-  display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 8px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-body.app .kanban-card__label--bug {
-  background: var(--m-danger-soft);
-  color: var(--m-danger);
-}
-
-body.app .kanban-card__label--feature {
-  background: var(--m-c1-soft);
-  color: var(--m-c1);
-}
-
-body.app .kanban-card__label--design {
-  background: var(--m-c4-soft);
-  color: var(--m-c4);
-}
-
-body.app .kanban-card__label--docs {
-  background: var(--m-c2-soft);
-  color: var(--m-c2);
-}
-
-body.app .kanban-card__label--research {
-  background: var(--m-c3-soft);
-  color: var(--m-c3);
-}
-
-body.app .kanban-card__title {
-  font-family: var(--m-font);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--m-text);
-  margin: 0 0 8px;
-  line-height: 1.4;
-}
-
-body.app .kanban-card__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-body.app .kanban-card__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11.5px;
-  color: var(--m-text-faint);
-}
-
-body.app .kanban-card__meta i {
-  font-size: 11px;
-  margin-right: 3px;
-}
-
-body.app .kanban-card__avatars img {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--m-surface);
-  margin-left: -6px;
-  object-fit: cover;
-}
-
-body.app .kanban-card__avatars img:first-child {
-  margin-left: 0;
-}
-
-/* ============================================================================
-   Pricing page (marketing-style)
-   ============================================================================ */
-body.app .pricing-hero {
-  text-align: center;
-  padding: 24px 16px 32px;
-}
-
-body.app .pricing-hero h1 {
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  background: linear-gradient(135deg, var(--m-accent) 0%, var(--m-c3) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin: 0 0 12px;
-}
-
-body.app .pricing-hero p {
-  color: var(--m-text-muted);
-  font-size: 16px;
-  max-width: 540px;
-  margin: 0 auto 24px;
-  line-height: 1.5;
-}
-
-body.app .pricing-toggle {
-  display: inline-flex;
-  background: var(--m-surface);
-  border: 1px solid var(--m-border);
-  border-radius: 999px;
-  padding: 4px;
-  box-shadow: var(--m-shadow-xs);
-}
-
-body.app .pricing-toggle button {
-  border: 0;
-  background: transparent;
-  padding: 7px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--m-text-muted);
-  border-radius: 999px;
-  cursor: pointer;
-  font-family: var(--m-font);
-}
-
-body.app .pricing-toggle button.is-active {
-  background: var(--m-accent);
-  color: #fff;
-}
-
-body.app .pricing-toggle button .save-badge {
-  background: var(--m-success-soft);
-  color: var(--m-success);
-  font-size: 10.5px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  font-weight: 600;
-}
-
-body.app .pricing-toggle button.is-active .save-badge {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-}
-
-body.app .pricing-faq summary {
-  cursor: pointer;
-  padding: 14px 0;
-  font-weight: 500;
-  color: var(--m-text);
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  border-bottom: 1px solid var(--m-divider);
-}
-
-body.app .pricing-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-body.app .pricing-faq summary::after {
-  content: "\f078";
-  font-family: "Font Awesome 7 Free";
-  font-weight: 900;
-  font-size: 11px;
-  color: var(--m-text-faint);
-  transition: transform 200ms ease;
-}
-
-body.app .pricing-faq details[open] summary::after {
-  transform: rotate(180deg);
-}
-
-body.app .pricing-faq details[open] summary {
-  color: var(--m-accent);
-}
-
-body.app .pricing-faq p {
-  padding: 12px 0 16px;
-  margin: 0;
-  color: var(--m-text-muted);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-
-/* ============================================================================
-   Invoice page
-   ============================================================================ */
-body.app .invoice-doc {
-  background: var(--m-surface);
-  border: 1px solid var(--m-border);
-  border-radius: var(--m-radius);
-  padding: 48px;
-  box-shadow: var(--m-shadow-xs);
-}
-
-body.app .invoice-doc__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-bottom: 40px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--m-divider);
-}
-
-body.app .invoice-doc__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-body.app .invoice-doc__brand .logo-mark {
-  width: 44px;
-  height: 44px;
-  font-size: 18px;
-}
-
-body.app .invoice-doc__brand .logo-text {
-  font-size: 22px;
-}
-
-body.app .invoice-doc__title-wrap {
-  text-align: right;
-}
-
-body.app .invoice-doc__title-wrap h1 {
-  margin: 0 0 6px;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--m-text);
-}
-
-body.app .invoice-doc__title-wrap p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--m-text-muted);
-}
-
-body.app .invoice-doc__parties {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 32px;
-  margin-bottom: 40px;
-}
-
-body.app .invoice-doc__party h6 {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--m-text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin: 0 0 8px;
-}
-
-body.app .invoice-doc__party p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--m-text);
-  line-height: 1.5;
-}
-
-body.app .invoice-doc__party strong {
-  color: var(--m-text);
-  display: block;
-  margin-bottom: 4px;
-}
-
-body.app .invoice-doc__lines {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 24px;
-}
-
-body.app .invoice-doc__lines thead th {
-  background: var(--m-surface-2);
-  padding: 12px 16px;
-  text-align: left;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--m-text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid var(--m-border);
-}
-
-body.app .invoice-doc__lines tbody td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--m-divider);
-  font-size: 13.5px;
-  color: var(--m-text);
-  vertical-align: top;
-}
-
-body.app .invoice-doc__lines tbody td.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-body.app .invoice-doc__totals {
-  margin-left: auto;
-  width: 320px;
-  max-width: 100%;
-}
-
-body.app .invoice-doc__totals tr td {
-  padding: 6px 0;
-  font-size: 13.5px;
-  color: var(--m-text-muted);
-}
-
-body.app .invoice-doc__totals tr td:last-child {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: var(--m-text);
-  font-weight: 500;
-}
-
-body.app .invoice-doc__totals tr.invoice-doc__grand td {
-  border-top: 1px solid var(--m-border);
-  padding-top: 12px;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--m-text);
-}
-
-body.app .invoice-doc__notes {
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid var(--m-divider);
-  color: var(--m-text-muted);
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-
-/* Print stylesheet — clean, no chrome */
-@media print {
-  body.app .menu-sidebar,
-  body.app .header-desktop,
-  body.app .page-header,
-  body.app .copyright,
-  body.app .invoice-actions {
-    display: none !important;
-  }
-  body.app .page-container {
-    padding-left: 0 !important;
-  }
-  body.app .main-content {
-    padding-top: 0 !important;
-  }
-  body.app .invoice-doc {
-    border: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-}
 /* ============================================================================
    Multi-step wizard
    ============================================================================ */
@@ -7351,7 +6565,6 @@ body.app .menu-sidebar .logo .logo-mark {
 }
 
 body.app .auth-page .auth-brand .logo-mark,
-body.app .invoice-doc__brand .logo-mark,
 body.app .error-card .logo-mark,
 body.app .cmdk-item__icon {
   background: linear-gradient(135deg, var(--m-accent) 0%, var(--m-accent-hover) 100%);
@@ -8791,20 +8004,8 @@ body.app.ransa-workspace .ransa-workspace-footer {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
-body.app .ransa-colaboradores .module-intro {
-  margin-bottom: 1.25rem;
-}
-body.app .ransa-colaboradores .module-intro h1 {
-  margin-bottom: 0.35rem;
-  color: #1d2b22;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-  font-weight: 700;
-}
-body.app .ransa-colaboradores .module-intro p {
-  margin: 0;
-  color: #647269;
-}
-body.app .ransa-colaboradores .form-tabs {
+body.app .ransa-colaboradores .form-tabs,
+body.app .ransa-dot-module .form-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -8814,223 +8015,503 @@ body.app .ransa-colaboradores .form-tabs {
   border-radius: 12px;
   background: #fff;
 }
-body.app .ransa-colaboradores .form-tabs__button {
-  flex: 1 1 140px;
-  padding: 0.7rem 0.9rem;
+body.app .ransa-colaboradores .form-tabs__button,
+body.app .ransa-dot-module .form-tabs__button {
+  flex: 1 1 130px;
+  padding: 0.65rem 0.85rem;
   border: 0;
   border-radius: 8px;
   color: #526158;
   background: transparent;
   font-weight: 600;
-  text-align: center;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease;
 }
-body.app .ransa-colaboradores .form-tabs__button[aria-selected=true] {
+body.app .ransa-colaboradores .form-tabs__button[aria-selected=true],
+body.app .ransa-dot-module .form-tabs__button[aria-selected=true] {
   color: #176b3a;
   background: #e9f5ed;
 }
-body.app .ransa-colaboradores .module-card {
-  margin-bottom: 1.25rem;
+body.app .ransa-colaboradores .form-tabs__button[aria-selected=true] .step-pill,
+body.app .ransa-dot-module .form-tabs__button[aria-selected=true] .step-pill {
+  background: var(--m-accent, #009A3F);
+  color: #fff;
+}
+body.app .ransa-colaboradores .step-pill,
+body.app .ransa-dot-module .step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+  background: #e5ebe7;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+body.app .ransa-colaboradores .module-card,
+body.app .ransa-dot-module .module-card {
   border: 1px solid #e5ebe7;
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 8px 26px rgba(22, 51, 34, 0.05);
 }
-body.app .ransa-colaboradores .module-card__header {
-  padding: 1.2rem 1.35rem 0.85rem;
-  border-bottom: 1px solid #edf1ee;
-}
-body.app .ransa-colaboradores .module-card__body {
-  padding: 1.35rem;
-}
-body.app .ransa-colaboradores .module-card__title {
+body.app .ransa-colaboradores .module-card__title,
+body.app .ransa-dot-module .module-card__title {
   margin: 0;
   color: #24352a;
   font-size: 1.05rem;
   font-weight: 700;
 }
-body.app .ransa-colaboradores .module-card__description {
-  margin: 0.35rem 0 0;
-  color: #6b776f;
-  font-size: 0.9rem;
-}
-body.app .ransa-colaboradores .repeat-row {
-  padding: 1rem;
-  border: 1px solid #e7ece8;
+body.app .ransa-colaboradores .colab-context-bar,
+body.app .ransa-colaboradores .colab-picker,
+body.app .ransa-colaboradores .approval-toolbar,
+body.app .ransa-dot-module .colab-context-bar,
+body.app .ransa-dot-module .colab-picker,
+body.app .ransa-dot-module .approval-toolbar {
+  padding: 0.85rem 1rem;
+  border: 1px solid #dfe7e1;
   border-radius: 10px;
-  background: #fbfcfb;
+  background: #f7faf8;
 }
-body.app .ransa-colaboradores .repeat-row + .repeat-row {
-  margin-top: 0.85rem;
+body.app .ransa-colaboradores .colab-picker__results,
+body.app .ransa-dot-module .colab-picker__results {
+  margin-top: 0.5rem;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #dbe4de;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
 }
-body.app .ransa-colaboradores .choice-grid {
+body.app .ransa-colaboradores .colab-picker__results--compact,
+body.app .ransa-dot-module .colab-picker__results--compact {
+  max-height: 150px;
+}
+body.app .ransa-colaboradores .colab-picker__item,
+body.app .ransa-dot-module .colab-picker__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-bottom: 1px solid #eef2ef;
+  background: transparent;
+  text-align: left;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+body.app .ransa-colaboradores .colab-picker__item:last-child,
+body.app .ransa-dot-module .colab-picker__item:last-child {
+  border-bottom: 0;
+}
+body.app .ransa-colaboradores .colab-picker__item:hover,
+body.app .ransa-dot-module .colab-picker__item:hover {
+  background: #ecf7f0;
+}
+body.app .ransa-colaboradores .approval-kpi,
+body.app .ransa-dot-module .approval-kpi {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+body.app .ransa-colaboradores .approval-kpi--pending,
+body.app .ransa-dot-module .approval-kpi--pending {
+  background: #fff3df;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+body.app .ransa-colaboradores .approval-kpi--approved,
+body.app .ransa-dot-module .approval-kpi--approved {
+  background: #e7f5ec;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+body.app .ransa-colaboradores .approval-kpi--rejected,
+body.app .ransa-dot-module .approval-kpi--rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+body.app .ransa-colaboradores .approval-search-addon,
+body.app .ransa-dot-module .approval-search-addon {
+  border-color: rgba(243, 146, 0, 0.45);
+  background: #fff3df;
+  color: #c77800;
+}
+body.app .ransa-colaboradores .choice-grid,
+body.app .ransa-dot-module .choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 0.6rem;
 }
-body.app .ransa-colaboradores .choice-grid__item {
+body.app .ransa-colaboradores .choice-grid__item,
+body.app .ransa-dot-module .choice-grid__item {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
-  min-height: 42px;
-  padding: 0.65rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   border: 1px solid #e7ece8;
   border-radius: 8px;
   background: #fbfcfb;
   cursor: pointer;
 }
-body.app .ransa-colaboradores .choice-grid__item input {
+body.app .ransa-colaboradores .choice-grid__item input,
+body.app .ransa-dot-module .choice-grid__item input {
   margin-top: 0.2rem;
   accent-color: #17823e;
 }
-body.app .ransa-colaboradores .catalog-warning {
+body.app .ransa-colaboradores .module-actions,
+body.app .ransa-dot-module .module-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+body.app .ransa-colaboradores,
+body.app .ransa-dot-module {
+  /* Paso 4: Tabla de aprobación */
+}
+body.app .ransa-colaboradores .approval-search-input,
+body.app .ransa-dot-module .approval-search-input {
+  border-color: rgba(243, 146, 0, 0.45);
+  background: #fffaf0;
+}
+body.app .ransa-colaboradores .approval-search-input:focus,
+body.app .ransa-dot-module .approval-search-input:focus {
+  border-color: var(--m-warning, #F39200);
+  box-shadow: 0 0 0 0.2rem rgba(243, 146, 0, 0.18);
+  background: #fff;
+}
+body.app .ransa-colaboradores .approval-table,
+body.app .ransa-dot-module .approval-table {
+  margin-bottom: 0;
+  min-width: 1240px;
+  font-size: 0.86rem;
+}
+body.app .ransa-colaboradores .approval-table thead th,
+body.app .ransa-dot-module .approval-table thead th {
+  padding: 0.85rem 0.65rem;
+  background: #fffaf0;
+  border-bottom: 2px solid var(--m-warning, #F39200);
+  color: #b45309;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.app .ransa-colaboradores .approval-table tbody tr,
+body.app .ransa-dot-module .approval-table tbody tr {
+  border-bottom: 1px solid #e8eee9;
+  transition: background-color 120ms ease;
+}
+body.app .ransa-colaboradores .approval-table tbody tr:hover,
+body.app .ransa-dot-module .approval-table tbody tr:hover {
+  background: #f7fbf8;
+}
+body.app .ransa-colaboradores .approval-table tbody td,
+body.app .ransa-dot-module .approval-table tbody td {
+  padding: 0.75rem 0.65rem;
+  vertical-align: middle;
+}
+body.app .ransa-colaboradores .approval-talla-select,
+body.app .ransa-dot-module .approval-talla-select {
+  min-width: 105px;
+}
+body.app .ransa-colaboradores .approval-input,
+body.app .ransa-dot-module .approval-input {
+  min-width: 120px;
+}
+body.app .ransa-colaboradores .approval-actions,
+body.app .ransa-dot-module .approval-actions {
+  display: inline-flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+body.app .ransa-colaboradores .btn-approval-icon,
+body.app .ransa-dot-module .btn-approval-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border-radius: 8px;
+}
+body.app .ransa-colaboradores .approval-items-cell,
+body.app .ransa-dot-module .approval-items-cell {
+  min-width: 285px;
+}
+body.app .ransa-colaboradores .approval-items-list,
+body.app .ransa-dot-module .approval-items-list {
+  display: grid;
+  gap: 0.4rem;
+}
+body.app .ransa-colaboradores .approval-item,
+body.app .ransa-dot-module .approval-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #e8eee9;
+  border-radius: 8px;
+  background: #fbfdfb;
+}
+body.app .ransa-colaboradores .approval-item__detail,
+body.app .ransa-dot-module .approval-item__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+body.app .ransa-colaboradores .approval-item .approval-talla-select,
+body.app .ransa-dot-module .approval-item .approval-talla-select {
+  flex: 0 0 100px;
+}
+body.app .ransa-colaboradores .approval-request-meta,
+body.app .ransa-dot-module .approval-request-meta {
+  display: block;
   margin-top: 0.45rem;
-  color: #775f25;
-  font-size: 0.82rem;
+  color: #64746a;
 }
-body.app .ransa-colaboradores {
-  /* Base de firma (estructura DEMO) */
+body.app .ransa-colaboradores,
+body.app .ransa-dot-module {
+  /* Paso 5: Acta y firma (base DEMO) */
 }
-body.app .ransa-colaboradores .area-firma {
-  margin-top: 0.5rem;
+body.app .ransa-colaboradores .acta-entrega,
+body.app .ransa-dot-module .acta-entrega {
+  padding: 1.75rem 2rem;
 }
-body.app .ransa-colaboradores #canvasFirma {
+body.app .ransa-colaboradores .acta-entrega__top,
+body.app .ransa-dot-module .acta-entrega__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+body.app .ransa-colaboradores .acta-entrega__logo,
+body.app .ransa-dot-module .acta-entrega__logo {
+  max-height: 46px;
+  width: auto;
+}
+body.app .ransa-colaboradores .acta-entrega__title,
+body.app .ransa-dot-module .acta-entrega__title {
+  margin: 0 0 1.25rem;
+  color: #111827;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-align: center;
+}
+body.app .ransa-colaboradores .acta-entrega__fields,
+body.app .ransa-dot-module .acta-entrega__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+body.app .ransa-colaboradores .acta-field,
+body.app .ransa-dot-module .acta-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed #e5e7eb;
+}
+body.app .ransa-colaboradores .acta-field__label,
+body.app .ransa-dot-module .acta-field__label {
+  color: #111827;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+body.app .ransa-colaboradores .acta-section__sublabel,
+body.app .ransa-dot-module .acta-section__sublabel {
+  margin-top: 0.3rem;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+body.app .ransa-colaboradores .acta-items-list,
+body.app .ransa-dot-module .acta-items-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.92rem;
+}
+body.app .ransa-colaboradores .acta-firma-box,
+body.app .ransa-dot-module .acta-firma-box {
+  margin-top: 0.45rem;
+  padding: 0.75rem 1rem;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fafafa;
+}
+body.app .ransa-colaboradores .acta-firma-box img,
+body.app .ransa-dot-module .acta-firma-box img {
+  max-height: 110px;
+  max-width: 300px;
+  object-fit: contain;
+  background: #fff;
+}
+body.app .ransa-colaboradores .acta-entrega__footer,
+body.app .ransa-dot-module .acta-entrega__footer {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #eef0f3;
+}
+body.app .ransa-colaboradores #canvasFirma,
+body.app .ransa-dot-module #canvasFirma {
   display: block;
   width: 100%;
-  height: 250px;
+  height: 240px;
   border: 2px solid #374151;
   border-radius: 8px;
   background: #fff;
   cursor: crosshair;
   touch-action: none;
 }
-body.app .ransa-colaboradores .firma-botones,
-body.app .ransa-colaboradores .encabezado-firmas {
+body.app .ransa-colaboradores .firma-botones, body.app .ransa-colaboradores .encabezado-firmas,
+body.app .ransa-dot-module .firma-botones,
+body.app .ransa-dot-module .encabezado-firmas {
   display: flex;
   gap: 10px;
   align-items: center;
   flex-wrap: wrap;
 }
-body.app .ransa-colaboradores .firma-botones {
+body.app .ransa-colaboradores .firma-botones,
+body.app .ransa-dot-module .firma-botones {
   margin-top: 14px;
 }
-body.app .ransa-colaboradores .firma-btn {
-  padding: 10px 16px;
+body.app .ransa-colaboradores .encabezado-firmas,
+body.app .ransa-dot-module .encabezado-firmas {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+body.app .ransa-colaboradores .firma-btn,
+body.app .ransa-dot-module .firma-btn {
+  padding: 9px 15px;
   border: 0;
   border-radius: 6px;
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 140ms ease;
 }
-body.app .ransa-colaboradores .firma-btn:hover {
-  opacity: 0.88;
-}
-body.app .ransa-colaboradores .firma-btn:disabled {
-  cursor: wait;
+body.app .ransa-colaboradores .firma-btn:disabled,
+body.app .ransa-dot-module .firma-btn:disabled {
   opacity: 0.65;
+  cursor: wait;
 }
-body.app .ransa-colaboradores #limpiar {
+body.app .ransa-colaboradores #limpiar,
+body.app .ransa-dot-module #limpiar {
   background: #dc2626;
 }
-body.app .ransa-colaboradores #descargar,
-body.app .ransa-colaboradores .firma-guardada button {
+body.app .ransa-colaboradores #descargar, body.app .ransa-colaboradores .firma-guardada button,
+body.app .ransa-dot-module #descargar,
+body.app .ransa-dot-module .firma-guardada button {
   background: #2563eb;
 }
-body.app .ransa-colaboradores #guardar {
+body.app .ransa-colaboradores #guardar,
+body.app .ransa-dot-module #guardar {
   background: #16a34a;
 }
-body.app .ransa-colaboradores #actualizarFirmas {
+body.app .ransa-colaboradores #actualizarFirmas,
+body.app .ransa-dot-module #actualizarFirmas {
   background: #7c3aed;
 }
-body.app .ransa-colaboradores .firma-mensaje {
-  min-height: 24px;
-  margin-top: 14px;
+body.app .ransa-colaboradores .firma-mensaje,
+body.app .ransa-dot-module .firma-mensaje {
+  min-height: 22px;
+  margin-top: 12px;
   font-weight: 600;
 }
-body.app .ransa-colaboradores .firma-resultado,
-body.app .ransa-colaboradores .firma-formulario,
-body.app .ransa-colaboradores .verificacion-firma,
-body.app .ransa-colaboradores .firma-guardada {
-  margin-top: 14px;
-  padding: 14px;
+body.app .ransa-colaboradores .firma-resultado, body.app .ransa-colaboradores .firma-formulario, body.app .ransa-colaboradores .verificacion-firma, body.app .ransa-colaboradores .firma-guardada,
+body.app .ransa-dot-module .firma-resultado,
+body.app .ransa-dot-module .firma-formulario,
+body.app .ransa-dot-module .verificacion-firma,
+body.app .ransa-dot-module .firma-guardada {
+  margin-top: 12px;
+  padding: 12px;
   border-radius: 8px;
   background: #f3f4f6;
 }
-body.app .ransa-colaboradores .firma-resultado img,
-body.app .ransa-colaboradores .firma-formulario img,
-body.app .ransa-colaboradores .verificacion-firma img {
+body.app .ransa-colaboradores .firma-formulario img, body.app .ransa-colaboradores .verificacion-firma img,
+body.app .ransa-dot-module .firma-formulario img,
+body.app .ransa-dot-module .verificacion-firma img {
   display: block;
   max-width: 100%;
   margin-top: 8px;
   background: #fff;
   border: 1px solid #d1d5db;
 }
-body.app .ransa-colaboradores .firmas-guardadas {
-  margin-top: 24px;
-  padding-top: 20px;
+body.app .ransa-colaboradores .firmas-guardadas,
+body.app .ransa-dot-module .firmas-guardadas {
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid #d1d5db;
 }
-body.app .ransa-colaboradores .encabezado-firmas {
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-body.app .ransa-colaboradores .encabezado-firmas h3 {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #1f2937;
-}
-body.app .ransa-colaboradores .encabezado-firmas p {
-  margin: 0;
-  color: #4b5563;
-  font-size: 0.9rem;
-}
-body.app .ransa-colaboradores .lista-firmas {
+body.app .ransa-colaboradores .lista-firmas,
+body.app .ransa-dot-module .lista-firmas {
   display: grid;
   gap: 10px;
 }
-body.app .ransa-colaboradores .firma-guardada {
+body.app .ransa-colaboradores .firma-guardada,
+body.app .ransa-dot-module .firma-guardada {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: 0;
 }
-body.app .ransa-colaboradores .firma-guardada p {
+body.app .ransa-colaboradores .firma-guardada p,
+body.app .ransa-dot-module .firma-guardada p {
   margin: 0;
-  color: #374151;
   font-size: 0.9rem;
 }
-body.app .ransa-colaboradores .verificacion-firma {
+body.app .ransa-colaboradores .verificacion-firma,
+body.app .ransa-dot-module .verificacion-firma {
   border: 1px solid #86efac;
   background: #ecfdf5;
 }
-body.app .ransa-colaboradores .module-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  padding-top: 0.25rem;
-}
 @media (max-width: 575.98px) {
-  body.app .ransa-colaboradores .module-card__body {
+  body.app .ransa-colaboradores .acta-entrega,
+  body.app .ransa-dot-module .acta-entrega {
     padding: 1rem;
   }
-  body.app .ransa-colaboradores .encabezado-firmas,
-  body.app .ransa-colaboradores .firma-guardada {
+  body.app .ransa-colaboradores .encabezado-firmas, body.app .ransa-colaboradores .firma-guardada,
+  body.app .ransa-dot-module .encabezado-firmas,
+  body.app .ransa-dot-module .firma-guardada {
     align-items: stretch;
     flex-direction: column;
   }
-  body.app .ransa-colaboradores .module-actions {
+  body.app .ransa-colaboradores .module-actions,
+  body.app .ransa-dot-module .module-actions {
     flex-direction: column-reverse;
   }
-  body.app .ransa-colaboradores .module-actions .btn {
+  body.app .ransa-colaboradores .module-actions .btn,
+  body.app .ransa-dot-module .module-actions .btn {
     width: 100%;
   }
 }
 
+@media print {
+  body.app {
+    background: #fff !important;
+  }
+  body.app .menu-sidebar, body.app .header-desktop, body.app .header-mobile, body.app .ransa-workspace-footer, body.app .no-print {
+    display: none !important;
+  }
+  body.app .page-container, body.app .main-content, body.app .section__content, body.app .ransa-colaboradores, body.app .ransa-dot-module, body.app .acta-entrega {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
 /* Ransa final workspace polish */
 body.app .workspace-layout {
   margin-top: 8px;
@@ -9126,13 +8607,48 @@ body.app.login-splash .login-splash__content {
   place-items: center;
 }
 
-body.app.login-splash .login-splash__image {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
+body.app.login-splash .login-splash__brand {
+  color: #fff;
+  text-align: center;
 }
 
+body.app.login-splash .login-splash__brand h1 {
+  margin: 0 0 8px;
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+body.app.login-splash .login-splash__brand p {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 13px;
+}
+
+body.app .ransa-workspace-footer {
+  position: relative;
+  min-height: 176px;
+}
+
+body.app .ransa-workspace-footer .workspace-mascot {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 36px);
+  bottom: 0;
+  width: 136px;
+  height: auto;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+@media (max-width: 575.98px) {
+  body.app .ransa-workspace-footer {
+    min-height: 120px;
+  }
+  body.app .ransa-workspace-footer .workspace-mascot {
+    right: 12px;
+    width: 92px;
+  }
+}
 body.app.ransa-workspace .menu-sidebar .navbar__list .ransa-open-submenu {
   display: block;
 }
@@ -9146,6 +8662,65 @@ body.app .ransa-workspace-footer {
 }
 
 body.app .menu-sidebar .logo-mark {
-  object-fit: contain;
-  object-position: center;
+  text-align: center;
+}
+
+body.app .siac-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+body.app .siac-brand .logo-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+body.app .siac-brand .logo-subtitle {
+  color: rgba(255, 255, 255, 0.76);
+  font-family: var(--m-font);
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+body.app .header-mobile .siac-brand {
+  max-width: calc(100% - 56px);
+}
+
+body.app .header-mobile .siac-brand .logo-mark {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--m-accent) 0%, var(--m-accent-hover) 100%);
+  box-shadow: 0 4px 12px rgba(var(--m-accent-rgb), 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+body.app .header-mobile .siac-brand .logo-text {
+  color: var(--m-text);
+  font-family: var(--m-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+body.app .header-mobile .siac-brand .logo-subtitle {
+  color: var(--m-text-muted);
+}
+
+@media (min-width: 992px) {
+  body.app.sidebar-collapsed .menu-sidebar .siac-brand .logo-copy {
+    display: none;
+  }
 }

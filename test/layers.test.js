@@ -135,6 +135,23 @@ test('CAPA DE LÓGICA: RansaLogic validaciones y normalización de datos', () =>
   const userRolePayload = RansaLogic.buildUserRolePayload('e', '3', '15');
   assert.deepEqual({ ...userRolePayload }, { op: 'E', cod_rol: 3, cod_usuario: 15 });
 
+  const userAppPayload = RansaLogic.buildUserAppPayload('s', '15', '8', 0);
+  assert.deepEqual({ ...userAppPayload }, { op: 'S', cod_usuario: 15, cod_aplicacion: 8, permitido: 0 });
+  assert.equal(RansaLogic.validateUserAppOverride(userAppPayload).isValid, true);
+  assert.equal(RansaLogic.validateUserAppOverride({ ...userAppPayload, permitido: 2 }).isValid, false);
+
+  const userPayload = RansaLogic.buildUserPayload({
+    usuario: ' ana ', nombre: ' Ana Pérez ', clave: 'clave-segura',
+    tipo_identificacion: 'CC', nit: '12345', email: 'ana@example.com', rol: '3', csrf_token: 'token'
+  });
+  assert.deepEqual({ ...userPayload }, {
+    usuario: 'ana', nombre: 'Ana Pérez', clave: 'clave-segura',
+    tipo_identificacion: 'CC', nit: '12345', email: 'ana@example.com', rol: 3, csrf_token: 'token'
+  });
+  assert.equal(RansaLogic.validateNewUser(userPayload).isValid, true);
+  assert.equal(RansaLogic.validateNewUser({ ...userPayload, email: 'no-es-correo' }).isValid, false);
+  assert.equal(RansaLogic.validateNewUser({ ...userPayload, rol: NaN }).isValid, false);
+
   // 6. Validación de Colaboradores, Dotación y Firma
   assert.equal(RansaLogic.serializeSelectedSizes(['M', '', '32']), '["M","32"]');
   assert.equal(RansaLogic.serializeSelectedSizes(['', '']), '');
@@ -167,6 +184,18 @@ test('CAPA DE LÓGICA: RansaLogic validaciones y normalización de datos', () =>
       firma: 'data:image/png;base64,abc'
     }
   );
+
+  // 7. Validaciones del flujo de 5 pasos (tablas Dot_*)
+  assert.equal(RansaLogic.calculateAgeFromBirthdate('2000-01-15', new Date(2026, 11, 3)), '26');
+  assert.equal(RansaLogic.calculateAgeFromBirthdate('bad-date'), '');
+  assert.equal(RansaLogic.validatePersonalDotacion({ nombre: 'Juan Pérez', cedula: '100200' }).isValid, true);
+  assert.equal(RansaLogic.validatePersonalDotacion({ nombre: '', cedula: '12' }).isValid, false);
+  assert.equal(RansaLogic.validateInfoLaboral({ colaborador_id: 0 }).isValid, false);
+  assert.equal(RansaLogic.validateInfoLaboral({ colaborador_id: 5 }).isValid, true);
+  assert.equal(RansaLogic.validateSolicitudDotacion({ colaborador_id: 5, vigencia_id: 1, items: [{ dotacion_id: 3 }] }).isValid, true);
+  assert.equal(RansaLogic.validateSolicitudDotacion({ colaborador_id: 5, vigencia_id: 1, items: [] }).isValid, false);
+  assert.equal(RansaLogic.validateAprobacionDotacion({ id: 9, estado_dotacion: 'Rechazado', motivo_rechazo: '' }).isValid, false);
+  assert.equal(RansaLogic.validateAprobacionDotacion({ id: 9, estado_dotacion: 'Aprobado' }).isValid, true);
 });
 
 test('CAPA DE CONEXIÓN: RansaConnection peticiones y carga de fragmentos', async () => {
@@ -245,6 +274,30 @@ test('CAPA DE CONEXIÓN: RansaConnection peticiones y carga de fragmentos', asyn
   const listed = await firmaCtx.RansaConnection.listFirmas();
   assert.equal(listed.firmas.length, 1);
   assert.equal(listed.firmas[0].id, 9);
+
+  // Test capa de conexión de dotación (5 pasos Dot_*)
+  const dotCtx = createSandboxContext({
+    fetch: async (url, options = {}) => {
+      requestedUrl = url;
+      requestedMethod = options.method || 'GET';
+      requestedBody = options.body;
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => 'application/json; charset=utf-8' },
+        json: async () => ({ ok: true, csrf_token: 'tok-123', asignaciones: [] })
+      };
+    }
+  });
+  vm.runInContext(connectionSrc, dotCtx);
+  const boot = await dotCtx.RansaConnection.getDotacionBootstrap();
+  assert.equal(boot.csrf_token, 'tok-123');
+  assert.equal(requestedUrl, 'dotacion_api.php?accion=bootstrap');
+
+  await dotCtx.RansaConnection.savePersonalDotacion({ nombre: 'Ana', cedula: '12345' }, 'tok-123');
+  assert.equal(requestedUrl, 'dotacion_api.php');
+  assert.equal(requestedMethod, 'POST');
+  assert.equal(JSON.parse(requestedBody).accion, 'guardar_personal');
 });
 
 test('CAPA DE FRONT / UI: RansaUI orquestación, puentes legacy y delegación', () => {
@@ -281,6 +334,64 @@ test('CAPA DE FRONT / UI: RansaUI orquestación, puentes legacy y delegación', 
   assert.equal(typeof ver, 'function', 'ver() global bridge debe existir');
   assert.equal(typeof restablecer, 'function', 'restablecer() global bridge debe existir');
 
+  let userRoleView = true;
+  const associationCalls = [];
+  ctx.document.querySelector = selector =>
+    selector === '[data-ransa-association="user-role"]' && userRoleView ? {} : null;
+  RansaUI.userRoles.query = () => associationCalls.push('user-query');
+  RansaUI.roleApps.query = () => associationCalls.push('app-query');
+  RansaUI.userRoles.toggle = (...args) => associationCalls.push(['user-toggle', ...args]);
+  RansaUI.roleApps.toggle = (...args) => associationCalls.push(['app-toggle', ...args]);
+
+  ctx.consultar();
+  ctx.actualizar('role-2', 17, 2);
+  assert.deepEqual(associationCalls, ['user-query', ['user-toggle', 'role-2', 17, 2]]);
+
+  let userAppPayload = null;
+  const appCheckbox = { checked: true };
+  ctx.document.getElementById = id => (id === 'app-8' ? appCheckbox : id === 'csrf_aplicaciones' ? { value: 'token' } : null);
+  ctx.RansaConnection.loadFragment = (url, params, target, options) => {
+    fragmentLoadedUrl = url;
+    userAppPayload = params;
+    if (options && options.onSuccess) options.onSuccess('<div data-ransa-type="success"></div>');
+    return Promise.resolve(true);
+  };
+  RansaUI.userApps.toggle('app-8', 17, 8, 0);
+  assert.equal(fragmentLoadedUrl, 'usuario_aplicaciones_l.php');
+  assert.deepEqual({ ...userAppPayload }, {
+    op: 'S', cod_usuario: 17, cod_aplicacion: 8, permitido: 1, csrf_token: 'token', checkbox_id: 'app-8'
+  });
+
+  appCheckbox.checked = false;
+  RansaUI.userApps.toggle('app-8', 17, 8, 1);
+  assert.equal(userAppPayload.op, 'S');
+  assert.equal(userAppPayload.permitido, 0);
+
+  appCheckbox.checked = true;
+  RansaUI.userApps.toggle('app-8', 17, 8, 1);
+  assert.equal(userAppPayload.op, 'D');
+  RansaUI.userApps.reset(17, 8);
+  assert.equal(userAppPayload.op, 'D');
+  assert.equal(userAppPayload.checkbox_id, undefined);
+
+  appCheckbox.checked = false;
+  ctx.RansaConnection.loadFragment = (url, params, target, options) => {
+    options.onSuccess('<div data-ransa-type="error"></div>');
+    return Promise.resolve(true);
+  };
+  RansaUI.userApps.toggle('app-8', 17, 8, 1);
+  assert.equal(appCheckbox.checked, true);
+
+  userRoleView = false;
+  ctx.consultar();
+  assert.equal(associationCalls[associationCalls.length - 1], 'app-query');
+
+  ctx.RansaConnection.loadFragment = (url, params) => {
+    fragmentLoadedUrl = url;
+    fragmentLoadedParams = params;
+    return Promise.resolve(true);
+  };
+
   // 1. Test ver(cod)
   ver(42);
   assert.equal(fragmentLoadedUrl, 'roles.php');
@@ -298,6 +409,26 @@ test('CAPA DE FRONT / UI: RansaUI orquestación, puentes legacy y delegación', 
   RansaUI.roles.save('M');
   assert.equal(fragmentLoadedUrl, 'roles_l.php');
   assert.deepEqual({ ...fragmentLoadedParams }, { op: 'M', codigo: '10', nombre: 'Auditor Contable' });
+
+  const userFields = {
+    usuario: 'ana', nombre: 'Ana Pérez', clave: 'clave-segura',
+    tipo_identificacion: 'CC', nit: '12345', email: '', rol: '2', csrf_token: 'token', csrf_token: 'token'
+  };
+  ctx.document.getElementById = id => ({ value: userFields[id] || '' });
+  RansaUI.users.save();
+  assert.equal(fragmentLoadedUrl, 'usuarios_l.php');
+  assert.deepEqual({ ...fragmentLoadedParams }, {
+    usuario: 'ana', nombre: 'Ana Pérez', clave: 'clave-segura',
+    tipo_identificacion: 'CC', nit: '12345', email: '', rol: 2, csrf_token: 'token'
+  });
+
+  ctx.document.getElementById = (id) => {
+    if (id === 'op') return { value: '' };
+    if (id === 'codigo') return { value: '10' };
+    if (id === 'nombre') return { value: 'Auditor Contable' };
+    if (id === 'contenedor') return container;
+    return null;
+  };
 
   let deleteConfirmation = '';
   RansaUI.confirm = message => {

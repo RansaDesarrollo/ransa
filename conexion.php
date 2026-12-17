@@ -33,3 +33,18 @@ if (!$ok_conn || !$dbmy->_connectionID){
        echo "<br>Error de conexion a la base de datos: " . htmlspecialchars($dbmy->ErrorMsg()) . "<br>";
        exit;
 }
+
+function ransaIsAdministrator($dbmy, $userId)
+{
+	$userId = (int) $userId;
+	if ($userId <= 0) {
+		return false;
+	}
+
+	$result = $dbmy->Execute("select 1 from rol r inner join rol_usuarios ru on ru.cod_rol=r.id where ru.cod_usuario=$userId and lower(trim(r.nombre))='administrador' limit 1");
+	if (!$result) {
+		return null;
+	}
+
+	return $result->RecordCount() > 0;
+}

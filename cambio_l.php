@@ -2,9 +2,14 @@
 
 include ("conexion.php");
 
-$clave_actual = $_REQUEST['clave_actual'];
-$clave_nueva = $_REQUEST['clave_nueva'];
-$id = $_SESSION["id"];
+$clave_actual = isset($_REQUEST['clave_actual']) ? (string) $_REQUEST['clave_actual'] : '';
+$clave_nueva = isset($_REQUEST['clave_nueva']) ? (string) $_REQUEST['clave_nueva'] : '';
+$id = (int) $_SESSION["id"];
+
+if ($clave_actual === '' || strlen($clave_nueva) < 4 || strlen($clave_nueva) > 72) {
+	echo '<div data-ransa-server-response data-ransa-type="error" data-ransa-message="La contraseña nueva debe tener entre 4 y 72 bytes."></div>';
+	exit;
+}
 
 // Verificar contraseña actual
 $q = "select * from usuarios where id=$id";
@@ -19,7 +24,7 @@ if(!$eq || $eq->RecordCount() == 0)
 
 $clave_db = $eq->fields['clave'];
 
-if($clave_actual != $clave_db)
+if (!password_verify($clave_actual, $clave_db) && !hash_equals((string) $clave_db, $clave_actual))
 {
 	echo '<div data-ransa-server-response data-ransa-type="error" data-ransa-message="La contraseña actual no es correcta." data-ransa-reload="cambio.php" data-ransa-params="{}"></div>';
 	die();
@@ -27,8 +32,14 @@ if($clave_actual != $clave_db)
 }
 
 // Actualizar contraseña
+$hash = password_hash($clave_nueva, PASSWORD_DEFAULT);
+if ($hash === false) {
+	echo '<div data-ransa-server-response data-ransa-type="error" data-ransa-message="No se pudo proteger la contraseña."></div>';
+	exit;
+}
+
 $dbmy->beginTrans();
-$q = "update usuarios set clave='$clave_nueva' where id=$id";
+$q = "update usuarios set clave=" . $dbmy->qstr($hash) . " where id=$id";
 
 if(!$eq = $dbmy->Execute($q))
 {

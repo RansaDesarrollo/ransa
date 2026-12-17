@@ -47,12 +47,3 @@ test('Chart.js is included exactly where chart canvases are rendered', async () 
     assert.equal(html.includes('vendor/chartjs/'), /<canvas\b/i.test(html), page);
   }
 });
-
-test('the calendar references the installed FullCalendar distribution', async () => {
-  const { version } = JSON.parse(await fs.readFile(path.join(root, 'node_modules/fullcalendar/package.json'), 'utf8'));
-  const html = await fs.readFile(path.join(root, 'calendar.html'), 'utf8');
-  assert.ok(html.includes(`vendor/fullcalendar-${version}/fullcalendar.global.min.js`));
-  const bundle = await fs.readFile(path.join(root, `vendor/fullcalendar-${version}/fullcalendar.global.min.js`), 'utf8');
-  assert.ok(bundle.includes(`v${version}`));
-  assert.ok(bundle.length < 500000, 'Ship the minified calendar bundle');
-});

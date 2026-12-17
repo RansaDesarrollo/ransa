@@ -305,7 +305,37 @@
         throw new Error(result.message || 'No se pudo guardar el registro.');
       }
       return result;
-    }
+    },
+
+    async dotApi(method, accion, data = {}, csrfToken = '') {
+      const isGet = method === 'GET';
+      const url = isGet ? buildUrl('dotacion_api.php', { accion, ...data }) : 'dotacion_api.php';
+      const opts = isGet
+        ? { cache: 'no-store', credentials: 'same-origin' }
+        : {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+            body: JSON.stringify({ accion, ...data })
+          };
+      const res = await fetch(url, opts);
+      if (!(res.headers.get('content-type') || '').includes('application/json')) {
+        throw new Error('La sesión terminó o el servidor respondió en un formato inesperado.');
+      }
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error(result.message || 'No se pudo procesar la operación.');
+      return result;
+    },
+
+    getDotacionBootstrap() { return this.dotApi('GET', 'bootstrap'); },
+    getDotacionColaborador(params = {}) { return this.dotApi('GET', 'colaborador', params); },
+    listAprobacionesDotacion(params = {}) { return this.dotApi('GET', 'aprobaciones', params); },
+    getActaDotacion(colaboradorId) { return this.dotApi('GET', 'acta', { colaborador_id: colaboradorId }); },
+    savePersonalDotacion(payload, token) { return this.dotApi('POST', 'guardar_personal', payload, token); },
+    saveLaboralDotacion(payload, token) { return this.dotApi('POST', 'guardar_laboral', payload, token); },
+    saveSolicitudDotacion(payload, token) { return this.dotApi('POST', 'guardar_solicitud', payload, token); },
+    resolverAprobacionDotacion(payload, token) { return this.dotApi('POST', 'resolver_aprobacion', payload, token); },
+    firmarActaDotacion(payload, token) { return this.dotApi('POST', 'firmar_acta', payload, token); }
   };
 
   /**

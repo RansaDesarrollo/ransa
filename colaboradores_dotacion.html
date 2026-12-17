@@ -1,325 +1,162 @@
 <section class="m-card ransa-colaboradores" data-colaboradores-dotacion aria-labelledby="colaboradores-title">
-  <div class="m-card__header d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+  <div class="m-card__header d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom no-print">
     <div>
       <h2 class="m-card__title fs-5 fw-bold mb-1" id="colaboradores-title">
-        <i class="fa-solid fa-id-card-clip text-primary ransa-brand-icon me-2" aria-hidden="true"></i>Registro de colaborador y dotación
+        <i class="fa-solid fa-id-card-clip text-primary ransa-brand-icon me-2" aria-hidden="true"></i>Colaboradores y Dotación
       </h2>
-      <p class="m-card__subtitle text-muted mb-0 small">Registra los datos del colaborador, los elementos asignados y la firma de entrega.</p>
+      <p class="m-card__subtitle text-muted mb-0 small">Personal, información laboral, solicitud, aprobación y acta con firma electrónica.</p>
     </div>
-    <div>
-      <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill">
-        <i class="fa-solid fa-signature me-1" aria-hidden="true"></i> Entrega y firma
-      </span>
-    </div>
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="active-colab-badge">Sin colaborador seleccionado</span>
   </div>
 
-  <div class="alert alert-success" role="note">
-    Los campos corresponden a las columnas de <strong>Personal</strong> y <strong>Dotacion</strong>.
-    La fecha de entrega y el inicio de vigencia se registran automáticamente al firmar.
+  <div class="colab-context-bar no-print mb-3 row g-2 align-items-end">
+    <div class="col-md-5"><label class="form-label small fw-semibold mb-1" for="global-colaborador-select">Colaborador activo</label><select class="form-select form-select-sm" id="global-colaborador-select"><option value="">-- Nuevo colaborador --</option></select></div>
+    <div class="col-md-5"><label class="form-label small fw-semibold mb-1" for="global-cedula-search">Buscar por cédula o nombre</label><input class="form-control form-control-sm" id="global-cedula-search" type="search" placeholder="Cédula o nombre..."></div>
+    <div class="col-md-2"><button class="btn btn-sm btn-outline-secondary w-100" id="btn-nuevo-colaborador" type="button"><i class="fa-solid fa-user-plus me-1"></i>Nuevo</button></div>
   </div>
 
-  <form id="colaborador-form" method="post" enctype="multipart/form-data" novalidate>
-    <nav class="form-tabs" role="tablist" aria-label="Secciones del registro">
-      <button class="form-tabs__button" id="tab-personal" type="button" role="tab" aria-selected="true" aria-controls="panel-personal" data-form-tab="panel-personal">Colaborador</button>
-      <button class="form-tabs__button" id="tab-laboral" type="button" role="tab" aria-selected="false" aria-controls="panel-laboral" data-form-tab="panel-laboral">Información laboral</button>
-      <button class="form-tabs__button" id="tab-dotacion" type="button" role="tab" aria-selected="false" aria-controls="panel-dotacion" data-form-tab="panel-dotacion">Dotación</button>
-      <button class="form-tabs__button" id="tab-firma" type="button" role="tab" aria-selected="false" aria-controls="panel-firma" data-form-tab="panel-firma">Firma</button>
-    </nav>
+  <nav class="form-tabs no-print" role="tablist" aria-label="Pasos de dotación">
+    <button class="form-tabs__button" id="tab-personal" type="button" role="tab" aria-selected="true" aria-controls="panel-personal" data-form-tab="panel-personal"><span class="step-pill">1</span>Crear Personal</button>
+    <button class="form-tabs__button" id="tab-laboral" type="button" role="tab" aria-selected="false" aria-controls="panel-laboral" data-form-tab="panel-laboral"><span class="step-pill">2</span>Info. Laboral</button>
+    <button class="form-tabs__button" id="tab-solicitud" type="button" role="tab" aria-selected="false" aria-controls="panel-solicitud" data-form-tab="panel-solicitud"><span class="step-pill">3</span>Dotación</button>
+    <button class="form-tabs__button" id="tab-aprobacion" type="button" role="tab" aria-selected="false" aria-controls="panel-aprobacion" data-form-tab="panel-aprobacion"><span class="step-pill">4</span>Aprobar</button>
+    <button class="form-tabs__button" id="tab-acta" type="button" role="tab" aria-selected="false" aria-controls="panel-acta" data-form-tab="panel-acta"><span class="step-pill">5</span>Firma y Acta</button>
+  </nav>
 
-    <section class="form-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" data-form-panel>
-      <div class="module-card">
-        <header class="module-card__header">
-          <h3 class="module-card__title">Datos personales</h3>
-          <p class="module-card__description">Información del colaborador que se registra en Personal.</p>
-        </header>
-        <div class="module-card__body">
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label" for="cedula">Cédula</label>
-              <input class="form-control" id="cedula" name="cedula" autocomplete="off" required>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="nombre">Nombre</label>
-              <input class="form-control" id="nombre" name="nombre" autocomplete="name" required>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="genero">Género</label>
-              <input class="form-control" id="genero" name="genero">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="nacimiento">Nacimiento</label>
-              <input class="form-control" id="nacimiento" name="nacimiento" type="date">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="edad">Edad</label>
-              <input class="form-control" id="edad" name="edad" type="number" min="0" step="1">
-            </div>
-          </div>
-        </div>
+  <!-- PASO 1: PERSONAL -->
+  <section class="form-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" data-form-panel>
+    <form id="form-personal" class="module-card p-3" novalidate>
+      <h3 class="module-card__title mb-3">1. Crear o actualizar personal</h3>
+      <input type="hidden" id="pers-id" name="id">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label fw-semibold" for="pers-nombre"><span class="text-danger">*</span> NOMBRE</label><input class="form-control" id="pers-nombre" name="nombre" maxlength="150" required></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="pers-cedula"><span class="text-danger">*</span> CÉDULA</label><input class="form-control" id="pers-cedula" name="cedula" maxlength="20" required></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="pers-genero">GÉNERO</label><select class="form-select" id="pers-genero" name="genero"><option value="">Seleccionar...</option></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="pers-nacimiento">NACIMIENTO</label><input class="form-control" id="pers-nacimiento" name="nacimiento" type="date"></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="pers-edad">EDAD</label><input class="form-control" id="pers-edad" name="edad" type="number" min="0" max="120"></div>
       </div>
-    </section>
-
-    <section class="form-panel" id="panel-laboral" role="tabpanel" aria-labelledby="tab-laboral" data-form-panel hidden>
-      <div class="module-card">
-        <header class="module-card__header">
-          <h3 class="module-card__title">Información laboral</h3>
-          <p class="module-card__description">Datos de vinculación, ubicación y estructura organizacional.</p>
-        </header>
-        <div class="module-card__body">
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label" for="ingreso">Ingreso</label>
-              <input class="form-control" id="ingreso" name="ingreso" type="date">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="antiguedad">Antigüedad</label>
-              <input class="form-control" id="antiguedad" name="antiguedad">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="motivo_retiro">Motivo de retiro</label>
-              <input class="form-control" id="motivo_retiro" name="motivo_retiro">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="empresa">Empresa</label>
-              <input class="form-control" id="empresa" name="empresa">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="agencia">Agencia</label>
-              <input class="form-control" id="agencia" name="agencia">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="cargo">Cargo</label>
-              <input class="form-control" id="cargo" name="cargo">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="tipo_contrato">Tipo de contrato</label>
-              <input class="form-control" id="tipo_contrato" name="tipo_contrato">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="gerencia">Gerencia</label>
-              <input class="form-control" id="gerencia" name="gerencia">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="plataforma">Plataforma</label>
-              <input class="form-control" id="plataforma" name="plataforma">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="estado">Estado</label>
-              <input class="form-control" id="estado" name="estado">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="proceso">Proceso</label>
-              <input class="form-control" id="proceso" name="proceso">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="centro_costo">Centro de costo</label>
-              <input class="form-control" id="centro_costo" name="centro_costo">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="nombre_centro_costo">Nombre centro de costo</label>
-              <input class="form-control" id="nombre_centro_costo" name="nombre_centro_costo">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="tipo_costo">Tipo de costo</label>
-              <input class="form-control" id="tipo_costo" name="tipo_costo">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="funcion">Función</label>
-              <input class="form-control" id="funcion" name="funcion">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="jefe_inmediato">Jefe inmediato</label>
-              <input class="form-control" id="jefe_inmediato" name="jefe_inmediato">
-            </div>
-          </div>
-        </div>
+      <div class="module-actions mt-3">
+        <button class="btn btn-outline-secondary" id="btn-limpiar-personal" type="button">Limpiar</button>
+        <button class="btn btn-primary" id="btn-guardar-personal" type="submit">Guardar Personal y continuar</button>
       </div>
-    </section>
+    </form>
+  </section>
 
-    <section class="form-panel" id="panel-dotacion" role="tabpanel" aria-labelledby="tab-dotacion" data-form-panel hidden>
-      <div class="module-card">
-        <header class="module-card__header">
-          <h3 class="module-card__title">Dotación asignada</h3>
-          <p class="module-card__description">Selecciona valores disponibles en los catálogos; no se permite escribir elementos.</p>
-        </header>
-        <div class="module-card__body">
-          <div class="row g-3">
-            <div class="col-md-4">
-              <label class="form-label" for="dotacion-cedula">Cédula vinculada desde Personal</label>
-              <input class="form-control" id="dotacion-cedula" readonly>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="requiere_ti">Requiere TI</label>
-              <select class="form-select" id="requiere_ti" name="requiere_ti">
-                <option value="" selected>Seleccionar</option>
-                <option value="SI">Sí</option>
-                <option value="NO">No</option>
-                <option value="NO APLICA">No aplica</option>
-              </select>
-            </div>
-            <div class="col-12">
-              <fieldset>
-                <legend class="form-label">Tipo de equipo TI</legend>
-                <div class="choice-grid">
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_equipo_ti[]" value="All In One">All In One</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_equipo_ti[]" value="Celular">Celular</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_equipo_ti[]" value="Laptop">Laptop</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_equipo_ti[]" value="SAP">SAP</label>
-                </div>
-              </fieldset>
-            </div>
-            <div class="col-12">
-              <fieldset>
-                <legend class="form-label">Dotación de ley</legend>
-                <div class="choice-grid">
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="BATA ANTIFLUIDOS">Bata antifluidos</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="BATA POLIESTER">Bata poliéster</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="BONO DE DOTACIÓN">Bono de dotación</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="BOTAS">Botas</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="CAMISA ADMS MC">Camisa ADMS MC</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="CAMISA ADMS ML">Camisa ADMS ML</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="CAMISETA GRIS MC">Camiseta gris MC</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="Casco">Casco</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="Chaleco">Chaleco</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="CHANCHON TIPO PILOTO">Chanchón tipo piloto</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="Chaqueta">Chaqueta</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="CHAQUETA TERMICA">Chaqueta térmica</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="CHAQUETA TERMICA AZUL CLARO CALIDAD">Chaqueta térmica azul claro calidad</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="COFIA">Cofia</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="Guantes">Guantes</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="GUANTES AZULES TERMICOS">Guantes azules térmicos</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="GUANTES FLECCE">Guantes flecce</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="GUANTES NITRILO">Guantes nitrilo</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="JEAN">Jean</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="MEDIAS">Medias</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="OVEROL PILOTO NEGRO">Overol piloto negro</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="PANTALON TERMICO">Pantalón térmico</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="Pantalón">Pantalón</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="PASAMONTAÑAS">Pasamontañas</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="PIJAMA GRUESA">Pijama gruesa</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="POLO BEIGE MC">Polo beige MC</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="POLO BEIGE ML">Polo beige ML</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="POLO VERDE MC">Polo verde MC</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="POLO VERDE ML">Polo verde ML</label>
-                  <label class="choice-grid__item"><input type="checkbox" name="tipo_dotacion_ley[]" value="ZAPATONES">Zapatones</label>
-                </div>
-              </fieldset>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="tipo_dotacion_epp">Tipo de dotación EPP</label>
-              <select class="form-select" id="tipo_dotacion_epp" name="tipo_dotacion_epp" disabled>
-                <option value="" selected>Sin opciones disponibles</option>
-              </select>
-              <div class="catalog-warning">El campo no tiene valores registrados para ofrecer como opciones.</div>
-            </div>
-            <div class="col-12">
-              <h4 class="module-card__title mb-3">Tallas separadas por tipo</h4>
-              <div class="row g-3">
-                <div class="col-lg-6">
-                  <fieldset class="repeat-row h-100">
-                    <legend class="module-card__title mb-3">Tallas hombre</legend>
-                    <div class="row g-3">
-                      <div class="col-md-4">
-                        <label class="form-label" for="talla-hombre-ropa">Ropa</label>
-                        <select class="form-select" id="talla-hombre-ropa">
-                          <option value="" selected>Seleccionar</option>
-                          <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
-                        </select>
-                      </div>
-                      <div class="col-md-4">
-                        <label class="form-label" for="talla-hombre-pantalon">Pantalón</label>
-                        <select class="form-select" id="talla-hombre-pantalon">
-                          <option value="" selected>Seleccionar</option>
-                          <option>30</option><option>32</option><option>34</option><option>36</option><option>38</option>
-                        </select>
-                      </div>
-                      <div class="col-md-4">
-                        <label class="form-label" for="talla-hombre-calzado">Calzado</label>
-                        <select class="form-select" id="talla-hombre-calzado">
-                          <option value="" selected>Seleccionar</option>
-                          <option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option>
-                        </select>
-                      </div>
-                    </div>
-                    <input type="hidden" id="talla_hombre" name="talla_hombre" value="">
-                  </fieldset>
-                </div>
-                <div class="col-lg-6">
-                  <fieldset class="repeat-row h-100">
-                    <legend class="module-card__title mb-3">Tallas mujer</legend>
-                    <div class="row g-3">
-                      <div class="col-md-6">
-                        <label class="form-label" for="talla-mujer-ropa">Ropa</label>
-                        <select class="form-select" id="talla-mujer-ropa">
-                          <option value="" selected>Seleccionar</option>
-                          <option>S</option><option>M</option><option>L</option>
-                        </select>
-                      </div>
-                      <div class="col-md-6">
-                        <label class="form-label" for="talla-mujer-calzado">Calzado</label>
-                        <select class="form-select" id="talla-mujer-calzado">
-                          <option value="" selected>Seleccionar</option>
-                          <option>35</option><option>36</option>
-                        </select>
-                      </div>
-                    </div>
-                    <input type="hidden" id="talla_mujer" name="talla_mujer" value="">
-                  </fieldset>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- PASO 2: INFO LABORAL -->
+  <section class="form-panel" id="panel-laboral" role="tabpanel" aria-labelledby="tab-laboral" data-form-panel hidden>
+    <form id="form-laboral" class="module-card p-3" novalidate>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="module-card__title">2. Información laboral</h3>
+        <span class="badge bg-light text-dark border" id="laboral-colab-info">Sin colaborador</span>
       </div>
-    </section>
-
-    <section class="form-panel" id="panel-firma" role="tabpanel" aria-labelledby="tab-firma" data-form-panel hidden>
-      <div class="module-card">
-        <header class="module-card__header">
-          <h3 class="module-card__title">Firma electrónica de dotación</h3>
-          <p class="module-card__description">Dibuja la firma dentro del recuadro usando el cursor, touchpad o pantalla táctil.</p>
-        </header>
-        <div class="module-card__body">
-          <section class="area-firma">
-            <canvas id="canvasFirma" aria-label="Área para dibujar la firma"></canvas>
-            <div class="firma-botones">
-              <button class="firma-btn" id="limpiar" type="button">Limpiar</button>
-              <button class="firma-btn" id="descargar" type="button">Descargar</button>
-              <button class="firma-btn" id="guardar" type="button">Guardar</button>
-            </div>
-            <div class="firma-mensaje" id="mensaje" role="status"></div>
-            <div class="firma-resultado" id="resultado" hidden></div>
-            <input id="idFirmaGuardada" name="firma_id" type="hidden">
-            <div class="firma-formulario" id="firmaFormulario" hidden>
-              <p class="mb-2 fw-semibold">Firma asociada al formulario:</p>
-              <img id="imagenFirmaGuardada" alt="Firma guardada">
-            </div>
-          </section>
-
-          <section class="firmas-guardadas">
-            <div class="encabezado-firmas">
-              <div>
-                <h3>Firmas guardadas</h3>
-                <p>Selecciona una firma para verificar que puede recuperarse desde la base de datos.</p>
-              </div>
-              <button class="firma-btn" id="actualizarFirmas" type="button">Actualizar lista</button>
-            </div>
-            <div id="listaFirmas" class="lista-firmas"><p>Cargando firmas...</p></div>
-            <div id="verificacionFirma" class="verificacion-firma" hidden></div>
-          </section>
-
-          <div class="mt-4">
-            <label class="form-label" for="observaciones">Observaciones de entrega</label>
-            <textarea class="form-control" id="observaciones" name="observaciones" rows="3" maxlength="2000"></textarea>
-          </div>
-        </div>
+      <div class="row g-3">
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-ingreso">INGRESO</label><input class="form-control" id="lab-ingreso" name="ingreso" type="date"></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-cargo">CARGO</label><input class="form-control" id="lab-cargo" name="cargo" list="dl-cargos"><datalist id="dl-cargos"></datalist></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-tipo-contrato">TIPO DE CONTRATO</label><select class="form-select" id="lab-tipo-contrato" name="tipo_contrato"></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-agencia">AGENCIA</label><select class="form-select" id="lab-agencia" name="agencia"></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-estado">ESTADO</label><select class="form-select" id="lab-estado" name="estado"></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-jefe-id">JEFE INMEDIATO</label><select class="form-select" id="lab-jefe-id" name="jefe_inmediato_id"></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-gerencia">GERENCIA</label><input class="form-control" id="lab-gerencia" name="gerencia" list="dl-gerencias"><datalist id="dl-gerencias"></datalist></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-centro-costo">CENTRO DE COSTOS</label><input class="form-control" id="lab-centro-costo" name="centro_costo" list="dl-centros-costo"><datalist id="dl-centros-costo"></datalist></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-nombre-centro-costo">NOMBRE CENTRO DE COSTOS</label><input class="form-control" id="lab-nombre-centro-costo" name="nombre_centro_costo" list="dl-nombres-centro-costo"><datalist id="dl-nombres-centro-costo"></datalist></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-tipo-costo">TIPO DE COSTO</label><input class="form-control" id="lab-tipo-costo" name="tipo_costo" list="dl-tipos-costo"><datalist id="dl-tipos-costo"></datalist></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-empresa">EMPRESA</label><select class="form-select" id="lab-empresa" name="empresa"></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-plataforma">PLATAFORMA</label><select class="form-select" id="lab-plataforma" name="plataforma"></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-proceso">PROCESO</label><input class="form-control" id="lab-proceso" name="proceso" list="dl-procesos"><datalist id="dl-procesos"></datalist></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-funcion">FUNCIÓN</label><input class="form-control" id="lab-funcion" name="funcion"></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="lab-motivo-retiro">MOTIVO DE RETIRO</label><input class="form-control" id="lab-motivo-retiro" name="motivo_retiro"></div>
       </div>
-    </section>
+      <div class="module-actions mt-3">
+        <button class="btn btn-outline-secondary" type="button" data-go-tab="panel-personal">Volver</button>
+        <button class="btn btn-primary" id="btn-guardar-laboral" type="submit">Guardar Info Laboral y continuar</button>
+      </div>
+    </form>
+  </section>
 
-    <div class="module-actions">
-      <button class="btn btn-outline-secondary" type="reset">Limpiar formulario</button>
-      <button class="btn btn-primary" id="guardar-registro" type="submit" disabled>Guardar colaborador y entrega</button>
+  <!-- PASO 3: SOLICITUD DOTACIÓN -->
+  <section class="form-panel" id="panel-solicitud" role="tabpanel" aria-labelledby="tab-solicitud" data-form-panel hidden>
+    <form id="form-solicitud" class="module-card p-3" novalidate>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="module-card__title">3. Qué necesita de dotación</h3>
+        <span class="badge bg-light text-dark border" id="solicitud-colab-info">Sin colaborador</span>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-5"><label class="form-label fw-semibold" for="sol-vigencia">Vigencia</label><select class="form-select" id="sol-vigencia" name="vigencia_id" required></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="sol-talla-default">Talla sugerida</label><select class="form-select" id="sol-talla-default" name="talla_default"></select></div>
+        <div class="col-md-3"><label class="form-label fw-semibold" for="sol-filtro-elemento">Filtrar elementos</label><input class="form-control" id="sol-filtro-elemento" type="search" placeholder="Buscar..."></div>
+      </div>
+      <div id="sol-catalogo-container" class="d-flex flex-column gap-3"></div>
+      <div class="mt-3"><label class="form-label fw-semibold" for="sol-observaciones">Observaciones</label><textarea class="form-control" id="sol-observaciones" name="observaciones" rows="2" maxlength="1000"></textarea></div>
+      <div class="module-actions mt-3">
+        <button class="btn btn-outline-secondary" type="button" data-go-tab="panel-laboral">Volver</button>
+        <button class="btn btn-primary" id="btn-guardar-solicitud" type="submit">Registrar Solicitud y aprobar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PASO 4: APROBACIÓN (Captura 3) -->
+  <section class="form-panel" id="panel-aprobacion" role="tabpanel" aria-labelledby="tab-aprobacion" data-form-panel hidden>
+    <div class="module-card p-3">
+      <div class="row g-2 align-items-end mb-3">
+        <div class="col-md-5"><label class="form-label fw-semibold text-warning-emphasis mb-1" for="aprob-search">Documento o nombre</label><input class="form-control approval-search-input" id="aprob-search" type="search" placeholder="Ingrese el documento o nombre"></div>
+        <div class="col-md-4"><label class="form-label fw-semibold mb-1" for="aprob-estado-filter">Estado</label><select class="form-select" id="aprob-estado-filter"><option value="Pendiente" selected>Pendiente</option><option value="Aprobado">Aprobado</option><option value="Rechazado">Rechazado</option><option value="Todos">Todos</option></select></div>
+        <div class="col-md-3 text-md-end"><button class="btn btn-outline-primary btn-sm" id="btn-refresh-aprobaciones" type="button"><i class="fa-solid fa-rotate-right me-1"></i>Actualizar</button></div>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle approval-table" id="tabla-aprobaciones">
+          <thead><tr><th>Colaborador</th><th>Cédula</th><th>Centro de costo</th><th>Solicitud y elementos</th><th>Estado</th><th>Observaciones</th><th>Motivo de rechazo</th><th class="text-end">Acción</th></tr></thead>
+          <tbody id="tbody-aprobaciones"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="mt-3" id="form-message" role="status" aria-live="polite"></div>
-  </form>
+  </section>
+
+  <!-- PASO 5: ACTA DE ENTREGA Y FIRMA (Captura 4 + Módulo Firma DEMO) -->
+  <section class="form-panel" id="panel-acta" role="tabpanel" aria-labelledby="tab-acta" data-form-panel hidden>
+    <div class="module-card p-3 mb-3 no-print row g-2 align-items-end mx-0">
+      <div class="col-md-8"><label class="form-label fw-semibold mb-1" for="acta-colaborador-select">Colaborador para el Acta</label><select class="form-select" id="acta-colaborador-select"></select></div>
+      <div class="col-md-4"><button class="btn btn-outline-primary w-100" id="btn-cargar-acta" type="button">Cargar Acta</button></div>
+    </div>
+
+    <article class="acta-entrega module-card mb-3" id="acta-documento">
+      <div class="acta-entrega__top">
+        <img src="images/brand/ransa-wide.png" alt="RANSA" class="acta-entrega__logo">
+        <button class="btn btn-outline-dark btn-sm no-print" id="btn-imprimir-acta" type="button" title="Imprimir Acta"><i class="fa-solid fa-print fa-lg"></i></button>
+      </div>
+      <h3 class="acta-entrega__title">ACTA DE ENTREGA</h3>
+      <div class="acta-entrega__fields">
+        <div class="acta-field"><span class="acta-field__label">NOMBRE:</span><span id="acta-nombre">—</span></div>
+        <div class="acta-field"><span class="acta-field__label">CEDULA:</span><span id="acta-cedula">—</span></div>
+        <div class="acta-field"><span class="acta-field__label">TALLAS:</span><span id="acta-tallas">—</span></div>
+        <div><div class="acta-field__label">DOTACION DE LEY:</div><div class="acta-section__sublabel">ELEMENTOS ENTREGADOS:</div><ul class="acta-items-list" id="acta-ley-list"></ul></div>
+        <div><div class="acta-field__label">DOTACION EPP:</div><div class="acta-section__sublabel">ELEMENTOS ENTREGADOS:</div><ul class="acta-items-list" id="acta-epp-list"></ul></div>
+        <div><div class="acta-field__label">FIRMA COLABORADOR:</div><div class="acta-firma-box" id="acta-firma-preview"><span class="text-muted small">Pendiente de firma electrónica</span></div></div>
+        <div class="acta-field"><span class="acta-field__label">FECHA ENTREGADO:</span><span id="acta-fecha">Pendiente de firma</span></div>
+        <div class="acta-field" id="acta-numero-wrap" hidden><span class="acta-field__label">ENTREGA N°:</span><span id="acta-numero-entrega">—</span></div>
+      </div>
+      <div class="acta-entrega__footer no-print"><button class="btn btn-outline-success btn-sm" type="button" data-go-tab="panel-aprobacion"><i class="fa-solid fa-arrow-left me-1"></i>Volver</button></div>
+    </article>
+
+    <div class="module-card p-3 no-print">
+      <h3 class="module-card__title mb-2">Firma electrónica</h3>
+      <canvas id="canvasFirma" aria-label="Área para dibujar la firma"></canvas>
+      <div class="firma-botones">
+        <button class="firma-btn" id="limpiar" type="button">Limpiar</button>
+        <button class="firma-btn" id="descargar" type="button">Descargar</button>
+        <button class="firma-btn" id="guardar" type="button">Guardar</button>
+        <button class="btn btn-primary ms-auto" id="btn-firmar-acta" type="button">Firmar y Generar Acta</button>
+      </div>
+      <div class="firma-mensaje" id="mensaje" role="status"></div>
+      <div class="firma-resultado" id="resultado" hidden></div>
+      <input id="idFirmaGuardada" name="firma_id" type="hidden">
+      <div class="firma-formulario" id="firmaFormulario" hidden><img id="imagenFirmaGuardada" alt="Firma guardada"></div>
+      <div class="firmas-guardadas">
+        <div class="encabezado-firmas"><h3>Firmas guardadas</h3><button class="firma-btn" id="actualizarFirmas" type="button">Actualizar lista</button></div>
+        <div id="listaFirmas" class="lista-firmas"></div>
+        <div id="verificacionFirma" class="verificacion-firma" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-3 no-print" id="form-message" role="status" aria-live="polite"></div>
 </section>

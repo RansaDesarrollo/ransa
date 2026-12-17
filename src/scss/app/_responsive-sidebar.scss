@@ -194,7 +194,7 @@ body.app .menu-sidebar .logo .logo-text {
     /* Hover — subtle; clearly distinct from the filled active state. */
     body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li:not(.active) > a:hover,
     body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li:not(.active) > a:focus-visible {
-        background: rgba(255, 255, 255, 0.07);
+        background: rgba(255, 255, 255, 0.16);
         color: #ffffff;
     }
     body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li:not(.active) > a:hover > i,
@@ -204,7 +204,7 @@ body.app .menu-sidebar .logo .logo-text {
 
     /* Active — flat brand-blue pill, no glow shadow. */
     body.app.sidebar-collapsed .navbar-sidebar .navbar__list > li.active > a {
-        background: var(--m-accent);
+        background: rgba(0, 0, 0, 0.16);
         color: #ffffff;
         box-shadow: none;
     }

@@ -1,0 +1,45 @@
+<section class="m-card ransa-dot-module" data-dot-module="personal" aria-labelledby="dot-personal-title">
+  <div class="m-card__header d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+    <div>
+      <h2 class="m-card__title fs-5 fw-bold mb-1" id="dot-personal-title">
+        <i class="fa-solid fa-user-plus text-primary me-2" aria-hidden="true"></i>1. Crear o Actualizar Personal
+      </h2>
+      <p class="m-card__subtitle text-muted mb-0 small">Registra nuevos colaboradores o filtra uno existente para actualizar sus datos.</p>
+    </div>
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="active-colab-badge">Nuevo colaborador</span>
+  </div>
+
+  <!-- Filtro de colaboradores existentes (sin lista desplegable) -->
+  <div class="colab-picker mb-3" data-colab-picker data-allow-new="true">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <label class="form-label small fw-semibold mb-0" for="picker-search-personal">Filtrar colaborador existente (nombre o cédula)</label>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-picker-clear>
+        <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Nuevo colaborador
+      </button>
+    </div>
+    <div class="input-group input-group-sm">
+      <span class="input-group-text"><i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i></span>
+      <input class="form-control" id="picker-search-personal" type="search" data-picker-input placeholder="Escribe nombre o número de cédula para filtrar...">
+    </div>
+    <div class="colab-picker__results" data-picker-results hidden></div>
+  </div>
+
+  <form id="form-personal" class="module-card p-3" novalidate>
+    <input type="hidden" id="pers-id" name="id">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label fw-semibold" for="pers-nombre"><span class="text-danger">*</span> NOMBRE</label><input class="form-control" id="pers-nombre" name="nombre" maxlength="150" placeholder="Nombre completo" required></div>
+      <div class="col-md-6"><label class="form-label fw-semibold" for="pers-cedula"><span class="text-danger">*</span> CÉDULA</label><input class="form-control" id="pers-cedula" name="cedula" maxlength="20" placeholder="Documento" required></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="pers-genero">GÉNERO</label><select class="form-select" id="pers-genero" name="genero"><option value="">Seleccionar...</option></select></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="pers-nacimiento">NACIMIENTO</label><input class="form-control" id="pers-nacimiento" name="nacimiento" type="date"></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="pers-edad">EDAD</label><input class="form-control" id="pers-edad" name="edad" type="number" min="0" max="120" placeholder="Auto"></div>
+    </div>
+    <div class="module-actions mt-3">
+      <button class="btn btn-outline-secondary" id="btn-limpiar-personal" type="button">Limpiar</button>
+      <button class="btn btn-primary" id="btn-guardar-personal" type="submit">
+        <i class="fa-solid fa-floppy-disk me-1" aria-hidden="true"></i>Guardar Personal
+      </button>
+    </div>
+  </form>
+
+  <div class="mt-3" id="form-message" role="status" aria-live="polite"></div>
+</section>

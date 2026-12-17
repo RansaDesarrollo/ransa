@@ -503,14 +503,3 @@ body.app .legend-dot {
     flex-shrink: 0;
 }
 
-/* FullCalendar 7 — app theme.
-   v7 generates hashed class names, so there is nothing stable to target here.
-   Colors are rebound via the theme's --fc-classic-* custom properties in
-   src/pug/partials/content/calendar.styles.html. Only layout-level rules that
-   sit OUTSIDE the calendar's own markup belong in this file. */
-body.app .calendar-container { padding: 4px; }
-body.app .fc {
-    font-family: var(--m-font);
-}
-
-

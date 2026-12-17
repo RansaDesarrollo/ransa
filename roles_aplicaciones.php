@@ -5,7 +5,7 @@ $cod_rol = isset($_REQUEST['rol']) ? (int) $_REQUEST['rol'] : 0;
 
 ?>
  
-<form name="form" id="form" class="ransa-association-form" action="" method="post" onsubmit="return false;">
+<form name="form" id="form" class="ransa-association-form" data-ransa-association="role-application" action="" method="post" onsubmit="return false;">
 <input type="hidden" name="op" id="op">
 <section class="ransa-association" aria-labelledby="ransa-association-title">
 <header class="ransa-association__header">

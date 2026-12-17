@@ -76,7 +76,7 @@ body.app .navbar-sidebar .navbar__list > li > a {
     gap: 12px;
     padding: 9px 12px;
     margin: 2px 0;
-    color: #cbd5e1;                 /* slate-300 — ~7.4:1 on #0f172a */
+    color: #ffffff;
     border-radius: var(--m-radius-sm);
     font-size: 13.5px;
     font-weight: 500;
@@ -90,28 +90,28 @@ body.app .navbar-sidebar .navbar__list > li > a {
 body.app .navbar-sidebar .navbar__list > li > a > i {
     width: 18px;
     font-size: 15px;
-    color: #94a3b8;                 /* slate-400 */
+    color: rgba(255, 255, 255, 0.88);
     text-align: center;
     margin-right: 0;                 /* override legacy 19px */
     flex-shrink: 0;
     transition: color 120ms ease;
 }
 body.app .navbar-sidebar .navbar__list > li > a:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
 }
 body.app .navbar-sidebar .navbar__list > li > a:hover > i {
-    color: #e2e8f0;
+    color: #ffffff;
 }
 
 /* Active item — brand-blue pill background + accent rail on the left. */
 body.app .navbar-sidebar .navbar__list > li.active > a {
-    background: rgba(var(--m-accent-rgb), 0.20);
+    background: rgba(0, 0, 0, 0.14);
     color: #ffffff;
     font-weight: 600;
 }
 body.app .navbar-sidebar .navbar__list > li.active > a > i {
-    color: #93b4ec;                 /* light wash of the brand blue */
+    color: #ffffff;
 }
 body.app .navbar-sidebar .navbar__list > li.active > a::before {
     content: '';
@@ -120,7 +120,7 @@ body.app .navbar-sidebar .navbar__list > li.active > a::before {
     top: 6px;
     bottom: 6px;
     width: 3px;
-    background: var(--m-accent);
+    background: rgba(255, 255, 255, 0.92);
     border-radius: 0 2px 2px 0;
 }
 
@@ -137,12 +137,12 @@ body.app .navbar-sidebar .navbar__list > li.has-sub > a.js-arrow::after {
     top: 50%;
     transform: translateY(-50%);
     font-size: 9px;
-    color: rgba(255, 255, 255, 0.40);
+    color: rgba(255, 255, 255, 0.84);
     transition: transform 200ms ease, color 120ms ease;
 }
 body.app .navbar-sidebar .navbar__list > li.has-sub > a.js-arrow.open::after {
     transform: translateY(-50%) rotate(180deg);
-    color: #cbd5e1;
+    color: #ffffff;
 }
 
 /* Sub-list — properly nested with an indent guide rail, no awkward 34px
@@ -161,7 +161,7 @@ body.app .navbar-sidebar .navbar__list .navbar__sub-list::before {
     top: 4px;
     bottom: 6px;
     width: 1px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.28);
 }
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li {
     list-style: none;
@@ -171,7 +171,7 @@ body.app .navbar-sidebar .navbar__list .navbar__sub-list li a {
     display: block;
     padding: 6px 12px;              /* override legacy 11.5px 0 */
     font-size: 13px;
-    color: #94a3b8;                 /* slate-400 */
+    color: rgba(255, 255, 255, 0.9);
     border-radius: var(--m-radius-sm);
     text-decoration: none;
     margin: 1px 0;
@@ -179,12 +179,12 @@ body.app .navbar-sidebar .navbar__list .navbar__sub-list li a {
     position: relative;
 }
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li a:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
 }
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li.active > a,
 body.app .navbar-sidebar .navbar__list .navbar__sub-list li > a.active {
-    background: rgba(var(--m-accent-rgb), 0.14);
+    background: rgba(0, 0, 0, 0.14);
     color: #ffffff;
 }
 
@@ -193,7 +193,7 @@ body.app .navbar-sidebar .nav-group-label {
     padding: 14px 12px 6px;
     font-size: 11px;
     font-weight: 600;
-    color: #64748b;
+    color: rgba(255, 255, 255, 0.86);
     text-transform: uppercase;
     letter-spacing: 0.06em;
 }

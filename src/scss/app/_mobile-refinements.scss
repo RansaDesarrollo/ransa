@@ -85,11 +85,6 @@
         box-shadow: var(--m-shadow-xs);
     }
 
-    /* Cover-image cards — shorter cover image on phones */
-    body.app .cover-card__image {
-        height: 140px;
-    }
-
     /* Inbox — stats can wrap freely */
     body.app .inbox-stat {
         flex: 1 1 calc(50% - 6px);
@@ -225,8 +220,7 @@
         column-gap: 8px;
     }
 
-    /* Profile / pricing / cover cards — full-width */
-    body.app .profile-card { padding: 20px 16px; }
+    /* Wizard pricing cards — full-width */
     body.app .pricing-card { padding: 22px 16px; }
 
     /* Notification cards — icon shrinks */
@@ -265,9 +259,6 @@
         margin-bottom: 6px;
     }
 
-    /* Calendar — FullCalendar 7 handles its own responsive toolbar collapsing.
-       The v6 .fc-toolbar / .fc-toolbar-title overrides that used to live here
-       targeted class names that no longer exist in v7. */
 }
 
 /* ---------- Very narrow phones (< 380px) ------------------------------- */

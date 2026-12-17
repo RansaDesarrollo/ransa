@@ -8,8 +8,7 @@
 (function (global) {
   'use strict';
 
-  const getViewTitle = () => document.querySelector('h3')?.textContent || '';
-  const isUserRoleView = () => getViewTitle().includes('USUARIOS');
+  const isUserRoleView = () => Boolean(document.querySelector('[data-ransa-association="user-role"]'));
 
   global.restablecer = function () {
     const hasRoleForm = document.getElementById('codigo') && document.getElementById('nombre');
@@ -54,6 +53,18 @@
     } else {
       global.RansaUI.roleApps.toggle(nombre, p1, p2);
     }
+  };
+
+  global.crearUsuario = function () {
+    global.RansaUI.users.save();
+  };
+
+  global.actualizarAplicacionUsuario = function (checkboxId, codUsuario, codAplicacion, heredada) {
+    global.RansaUI.userApps.toggle(checkboxId, codUsuario, codAplicacion, heredada);
+  };
+
+  global.restablecerAplicacionUsuario = function (codUsuario, codAplicacion) {
+    global.RansaUI.userApps.reset(codUsuario, codAplicacion);
   };
 
   global.myFunction = function () {

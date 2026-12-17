@@ -13,7 +13,6 @@
 @use 'app/legacy-overrides';
 @use 'app/rank-list';
 @use 'app/section-cards';
-@use 'app/project-list';
 @use 'app/forms-bootstrap';
 @use 'app/inbox';
 @use 'app/card-showcase';
@@ -35,9 +34,6 @@
 
 // Per-page styling.
 @use 'app/settings';
-@use 'app/kanban';
-@use 'app/pricing';
-@use 'app/invoice';
 @use 'app/wizard';
 @use 'app/data-table';
 @use 'app/theme-presets';
@@ -129,11 +125,42 @@ body.app.login-splash .login-splash__content {
     display: grid;
     place-items: center;
 }
-body.app.login-splash .login-splash__image {
-    display: block;
-    width: 100%;
+body.app.login-splash .login-splash__brand {
+    color: #fff;
+    text-align: center;
+}
+body.app.login-splash .login-splash__brand h1 {
+    margin: 0 0 8px;
+    font-size: clamp(40px, 8vw, 72px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+body.app.login-splash .login-splash__brand p {
+    margin: 0;
+    color: #d1d5db;
+    font-size: 13px;
+}
+body.app .ransa-workspace-footer {
+    position: relative;
+    min-height: 176px;
+}
+body.app .ransa-workspace-footer .workspace-mascot {
+    position: absolute;
+    right: clamp(16px, 2.5vw, 36px);
+    bottom: 0;
+    width: 136px;
     height: auto;
-    object-fit: contain;
+    transform: scaleX(-1);
+    pointer-events: none;
+}
+@media (max-width: 575.98px) {
+    body.app .ransa-workspace-footer {
+        min-height: 120px;
+    }
+    body.app .ransa-workspace-footer .workspace-mascot {
+        right: 12px;
+        width: 92px;
+    }
 }
 body.app.ransa-workspace .menu-sidebar .navbar__list .ransa-open-submenu {
     display: block;
@@ -145,6 +172,57 @@ body.app .ransa-workspace-footer {
     margin-top: 28px;
 }
 body.app .menu-sidebar .logo-mark {
-    object-fit: contain;
-    object-position: center;
+    text-align: center;
+}
+body.app .siac-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+body.app .siac-brand .logo-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+body.app .siac-brand .logo-subtitle {
+    color: rgba(255, 255, 255, 0.76);
+    font-family: var(--m-font);
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: normal;
+}
+body.app .header-mobile .siac-brand {
+    max-width: calc(100% - 56px);
+}
+body.app .header-mobile .siac-brand .logo-mark {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--m-accent) 0%, var(--m-accent-hover) 100%);
+    box-shadow: 0 4px 12px rgba(var(--m-accent-rgb), 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+body.app .header-mobile .siac-brand .logo-text {
+    color: var(--m-text);
+    font-family: var(--m-font);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+}
+body.app .header-mobile .siac-brand .logo-subtitle {
+    color: var(--m-text-muted);
+}
+@media (min-width: 992px) {
+    body.app.sidebar-collapsed .menu-sidebar .siac-brand .logo-copy {
+        display: none;
+    }
 }

@@ -1,0 +1,60 @@
+<section class="m-card ransa-dot-module" data-dot-module="laboral" aria-labelledby="dot-laboral-title">
+  <div class="m-card__header d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+    <div>
+      <h2 class="m-card__title fs-5 fw-bold mb-1" id="dot-laboral-title">
+        <i class="fa-solid fa-briefcase text-primary me-2" aria-hidden="true"></i>2. Información Laboral
+      </h2>
+      <p class="m-card__subtitle text-muted mb-0 small">Asigna cargo, centro de costos, agencia, jefe inmediato y estado laboral.</p>
+    </div>
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="active-colab-badge">Sin colaborador seleccionado</span>
+  </div>
+
+  <!-- Filtro de colaboradores existentes (sin lista desplegable) -->
+  <div class="colab-picker mb-3" data-colab-picker>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <label class="form-label small fw-semibold mb-0" for="picker-search-laboral">Filtrar colaborador (nombre o cédula)</label>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-picker-clear>Limpiar selección</button>
+    </div>
+    <div class="input-group input-group-sm">
+      <span class="input-group-text"><i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i></span>
+      <input class="form-control" id="picker-search-laboral" type="search" data-picker-input placeholder="Escribe nombre o cédula para seleccionar colaborador...">
+    </div>
+    <div class="colab-picker__results" data-picker-results hidden></div>
+  </div>
+
+  <form id="form-laboral" class="module-card p-3" novalidate>
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-ingreso">INGRESO</label><input class="form-control" id="lab-ingreso" name="ingreso" type="date"></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-cargo">CARGO</label><input class="form-control" id="lab-cargo" name="cargo" list="dl-cargos" placeholder="Buscar o escribir cargo"><datalist id="dl-cargos"></datalist></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-tipo-contrato">TIPO DE CONTRATO</label><select class="form-select" id="lab-tipo-contrato" name="tipo_contrato"></select></div>
+
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-agencia">AGENCIA</label><select class="form-select" id="lab-agencia" name="agencia"></select></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-estado">ESTADO</label><select class="form-select" id="lab-estado" name="estado"></select></div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="lab-jefe-search">JEFE INMEDIATO</label>
+        <input type="hidden" id="lab-jefe-id" name="jefe_inmediato_id">
+        <input class="form-control" id="lab-jefe-search" type="search" placeholder="Filtrar jefe por nombre o cédula...">
+        <div class="colab-picker__results colab-picker__results--compact" id="lab-jefe-results" hidden></div>
+      </div>
+
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-gerencia">GERENCIA</label><input class="form-control" id="lab-gerencia" name="gerencia" list="dl-gerencias"><datalist id="dl-gerencias"></datalist></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-centro-costo">CENTRO DE COSTOS</label><input class="form-control" id="lab-centro-costo" name="centro_costo" list="dl-centros-costo"><datalist id="dl-centros-costo"></datalist></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-nombre-centro-costo">NOMBRE CENTRO DE COSTOS</label><input class="form-control" id="lab-nombre-centro-costo" name="nombre_centro_costo" list="dl-nombres-centro-costo"><datalist id="dl-nombres-centro-costo"></datalist></div>
+
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-tipo-costo">TIPO DE COSTO</label><input class="form-control" id="lab-tipo-costo" name="tipo_costo" list="dl-tipos-costo"><datalist id="dl-tipos-costo"></datalist></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-empresa">EMPRESA</label><select class="form-select" id="lab-empresa" name="empresa"></select></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-plataforma">PLATAFORMA</label><select class="form-select" id="lab-plataforma" name="plataforma"></select></div>
+
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-proceso">PROCESO</label><input class="form-control" id="lab-proceso" name="proceso" list="dl-procesos"><datalist id="dl-procesos"></datalist></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-funcion">FUNCIÓN</label><input class="form-control" id="lab-funcion" name="funcion"></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="lab-motivo-retiro">MOTIVO DE RETIRO</label><input class="form-control" id="lab-motivo-retiro" name="motivo_retiro"></div>
+    </div>
+    <div class="module-actions mt-3">
+      <button class="btn btn-primary" id="btn-guardar-laboral" type="submit">
+        <i class="fa-solid fa-floppy-disk me-1" aria-hidden="true"></i>Guardar Información Laboral
+      </button>
+    </div>
+  </form>
+
+  <div class="mt-3" id="form-message" role="status" aria-live="polite"></div>
+</section>

@@ -1,20 +1,5 @@
-body.app .ransa-colaboradores {
-    .module-intro {
-        margin-bottom: 1.25rem;
-    }
-
-    .module-intro h1 {
-        margin-bottom: .35rem;
-        color: #1d2b22;
-        font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-        font-weight: 700;
-    }
-
-    .module-intro p {
-        margin: 0;
-        color: #647269;
-    }
-
+body.app .ransa-colaboradores,
+body.app .ransa-dot-module {
     .form-tabs {
         display: flex;
         flex-wrap: wrap;
@@ -27,62 +12,99 @@ body.app .ransa-colaboradores {
     }
 
     .form-tabs__button {
-        flex: 1 1 140px;
-        padding: .7rem .9rem;
+        flex: 1 1 130px;
+        padding: .65rem .85rem;
         border: 0;
         border-radius: 8px;
         color: #526158;
         background: transparent;
         font-weight: 600;
-        text-align: center;
         cursor: pointer;
         transition: background-color 140ms ease, color 140ms ease;
+
+        &[aria-selected="true"] {
+            color: #176b3a;
+            background: #e9f5ed;
+
+            .step-pill { background: var(--m-accent, #009A3F); color: #fff; }
+        }
     }
 
-    .form-tabs__button[aria-selected="true"] {
-        color: #176b3a;
-        background: #e9f5ed;
+    .step-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.4rem;
+        height: 1.4rem;
+        margin-right: .35rem;
+        border-radius: 999px;
+        background: #e5ebe7;
+        font-size: .78rem;
+        font-weight: 700;
     }
 
     .module-card {
-        margin-bottom: 1.25rem;
         border: 1px solid #e5ebe7;
         border-radius: 14px;
         background: #fff;
         box-shadow: 0 8px 26px rgb(22 51 34 / 5%);
     }
 
-    .module-card__header {
-        padding: 1.2rem 1.35rem .85rem;
-        border-bottom: 1px solid #edf1ee;
-    }
+    .module-card__title { margin: 0; color: #24352a; font-size: 1.05rem; font-weight: 700; }
 
-    .module-card__body {
-        padding: 1.35rem;
-    }
-
-    .module-card__title {
-        margin: 0;
-        color: #24352a;
-        font-size: 1.05rem;
-        font-weight: 700;
-    }
-
-    .module-card__description {
-        margin: .35rem 0 0;
-        color: #6b776f;
-        font-size: .9rem;
-    }
-
-    .repeat-row {
-        padding: 1rem;
-        border: 1px solid #e7ece8;
+    .colab-context-bar,
+    .colab-picker,
+    .approval-toolbar {
+        padding: .85rem 1rem;
+        border: 1px solid #dfe7e1;
         border-radius: 10px;
-        background: #fbfcfb;
+        background: #f7faf8;
     }
 
-    .repeat-row + .repeat-row {
-        margin-top: .85rem;
+    .colab-picker__results {
+        margin-top: .5rem;
+        max-height: 220px;
+        overflow-y: auto;
+        border: 1px solid #dbe4de;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgb(15 23 42 / 7%);
+
+        &--compact { max-height: 150px; }
+    }
+
+    .colab-picker__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        width: 100%;
+        padding: .55rem .85rem;
+        border: 0;
+        border-bottom: 1px solid #eef2ef;
+        background: transparent;
+        text-align: left;
+        font-size: .86rem;
+        cursor: pointer;
+
+        &:last-child { border-bottom: 0; }
+        &:hover { background: #ecf7f0; }
+    }
+
+    .approval-kpi {
+        padding: .45rem .8rem;
+        border-radius: 999px;
+        font-size: .78rem;
+        font-weight: 700;
+        &--pending { background: #fff3df; color: #b45309; border: 1px solid #fcd34d; }
+        &--approved { background: #e7f5ec; color: #15803d; border: 1px solid #86efac; }
+        &--rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    }
+
+    .approval-search-addon {
+        border-color: rgba(243, 146, 0, .45);
+        background: #fff3df;
+        color: #c77800;
     }
 
     .choice-grid {
@@ -95,188 +117,113 @@ body.app .ransa-colaboradores {
         display: flex;
         align-items: flex-start;
         gap: .55rem;
-        min-height: 42px;
-        padding: .65rem .75rem;
+        padding: .6rem .75rem;
         border: 1px solid #e7ece8;
         border-radius: 8px;
         background: #fbfcfb;
         cursor: pointer;
+
+        input { margin-top: .2rem; accent-color: #17823e; }
     }
 
-    .choice-grid__item input {
-        margin-top: .2rem;
-        accent-color: #17823e;
+    .module-actions { display: flex; justify-content: flex-end; gap: .75rem; }
+
+    /* Paso 4: Tabla de aprobación */
+    .approval-search-input {
+        border-color: rgba(243, 146, 0, .45);
+        background: #fffaf0;
+        &:focus { border-color: var(--m-warning, #F39200); box-shadow: 0 0 0 .2rem rgba(243, 146, 0, .18); background: #fff; }
     }
 
-    .catalog-warning {
-        margin-top: .45rem;
-        color: #775f25;
-        font-size: .82rem;
+    .approval-table {
+        margin-bottom: 0;
+        min-width: 1240px;
+        font-size: .86rem;
+        thead th {
+            padding: .85rem .65rem;
+            background: #fffaf0;
+            border-bottom: 2px solid var(--m-warning, #F39200);
+            color: #b45309;
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        tbody tr {
+            border-bottom: 1px solid #e8eee9;
+            transition: background-color 120ms ease;
+            &:hover { background: #f7fbf8; }
+        }
+        tbody td { padding: .75rem .65rem; vertical-align: middle; }
     }
 
-    /* Base de firma (estructura DEMO) */
-    .area-firma {
-        margin-top: .5rem;
-    }
-
-    #canvasFirma {
-        display: block;
-        width: 100%;
-        height: 250px;
-        border: 2px solid #374151;
-        border-radius: 8px;
-        background: #fff;
-        cursor: crosshair;
-        touch-action: none;
-    }
-
-    .firma-botones,
-    .encabezado-firmas {
+    .approval-talla-select { min-width: 105px; }
+    .approval-input { min-width: 120px; }
+    .approval-actions { display: inline-flex; gap: .4rem; justify-content: flex-end; }
+    .btn-approval-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 8px; }
+    .approval-items-cell { min-width: 285px; }
+    .approval-items-list { display: grid; gap: .4rem; }
+    .approval-item {
         display: flex;
-        gap: 10px;
         align-items: center;
-        flex-wrap: wrap;
-    }
-
-    .firma-botones {
-        margin-top: 14px;
-    }
-
-    .firma-btn {
-        padding: 10px 16px;
-        border: 0;
-        border-radius: 6px;
-        color: #fff;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: opacity 140ms ease;
-    }
-
-    .firma-btn:hover {
-        opacity: .88;
-    }
-
-    .firma-btn:disabled {
-        cursor: wait;
-        opacity: .65;
-    }
-
-    #limpiar {
-        background: #dc2626;
-    }
-
-    #descargar,
-    .firma-guardada button {
-        background: #2563eb;
-    }
-
-    #guardar {
-        background: #16a34a;
-    }
-
-    #actualizarFirmas {
-        background: #7c3aed;
-    }
-
-    .firma-mensaje {
-        min-height: 24px;
-        margin-top: 14px;
-        font-weight: 600;
-    }
-
-    .firma-resultado,
-    .firma-formulario,
-    .verificacion-firma,
-    .firma-guardada {
-        margin-top: 14px;
-        padding: 14px;
-        border-radius: 8px;
-        background: #f3f4f6;
-    }
-
-    .firma-resultado img,
-    .firma-formulario img,
-    .verificacion-firma img {
-        display: block;
-        max-width: 100%;
-        margin-top: 8px;
-        background: #fff;
-        border: 1px solid #d1d5db;
-    }
-
-    .firmas-guardadas {
-        margin-top: 24px;
-        padding-top: 20px;
-        border-top: 1px solid #d1d5db;
-    }
-
-    .encabezado-firmas {
         justify-content: space-between;
-        margin-bottom: 12px;
-    }
-
-    .encabezado-firmas h3 {
-        margin: 0 0 4px;
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #1f2937;
-    }
-
-    .encabezado-firmas p {
-        margin: 0;
-        color: #4b5563;
-        font-size: .9rem;
-    }
-
-    .lista-firmas {
-        display: grid;
-        gap: 10px;
-    }
-
-    .firma-guardada {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-        margin-top: 0;
-    }
-
-    .firma-guardada p {
-        margin: 0;
-        color: #374151;
-        font-size: .9rem;
-    }
-
-    .verificacion-firma {
-        border: 1px solid #86efac;
-        background: #ecfdf5;
-    }
-
-    .module-actions {
-        display: flex;
-        justify-content: flex-end;
         gap: .75rem;
-        padding-top: .25rem;
+        padding: .45rem .55rem;
+        border: 1px solid #e8eee9;
+        border-radius: 8px;
+        background: #fbfdfb;
+
+        &__detail { display: flex; flex-direction: column; gap: .1rem; }
+        .approval-talla-select { flex: 0 0 100px; }
     }
+    .approval-request-meta { display: block; margin-top: .45rem; color: #64746a; }
+
+    /* Paso 5: Acta y firma (base DEMO) */
+    .acta-entrega { padding: 1.75rem 2rem; }
+    .acta-entrega__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .acta-entrega__logo { max-height: 46px; width: auto; }
+    .acta-entrega__title { margin: 0 0 1.25rem; color: #111827; font-size: 1.35rem; font-weight: 800; text-align: center; }
+    .acta-entrega__fields { display: flex; flex-direction: column; gap: .9rem; }
+    .acta-field { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: .4rem; border-bottom: 1px dashed #e5e7eb; }
+    .acta-field__label { color: #111827; font-weight: 700; font-size: .92rem; }
+    .acta-section__sublabel { margin-top: .3rem; color: #374151; font-size: .85rem; font-weight: 700; }
+    .acta-items-list { margin: .4rem 0 0; padding-left: 1.25rem; font-size: .92rem; }
+    .acta-firma-box {
+        margin-top: .45rem; padding: .75rem 1rem; min-height: 90px; display: flex; align-items: center;
+        border: 1px solid #d1d5db; border-radius: 8px; background: #fafafa;
+        img { max-height: 110px; max-width: 300px; object-fit: contain; background: #fff; }
+    }
+    .acta-entrega__footer { margin-top: 1.25rem; padding-top: .9rem; border-top: 1px solid #eef0f3; }
+
+    #canvasFirma { display: block; width: 100%; height: 240px; border: 2px solid #374151; border-radius: 8px; background: #fff; cursor: crosshair; touch-action: none; }
+    .firma-botones, .encabezado-firmas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .firma-botones { margin-top: 14px; }
+    .encabezado-firmas { justify-content: space-between; margin-bottom: 12px; }
+    .firma-btn { padding: 9px 15px; border: 0; border-radius: 6px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; &:disabled { opacity: .65; cursor: wait; } }
+    #limpiar { background: #dc2626; }
+    #descargar, .firma-guardada button { background: #2563eb; }
+    #guardar { background: #16a34a; }
+    #actualizarFirmas { background: #7c3aed; }
+    .firma-mensaje { min-height: 22px; margin-top: 12px; font-weight: 600; }
+    .firma-resultado, .firma-formulario, .verificacion-firma, .firma-guardada { margin-top: 12px; padding: 12px; border-radius: 8px; background: #f3f4f6; }
+    .firma-formulario img, .verificacion-firma img { display: block; max-width: 100%; margin-top: 8px; background: #fff; border: 1px solid #d1d5db; }
+    .firmas-guardadas { margin-top: 20px; padding-top: 16px; border-top: 1px solid #d1d5db; }
+    .lista-firmas { display: grid; gap: 10px; }
+    .firma-guardada { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 0; p { margin: 0; font-size: .9rem; } }
+    .verificacion-firma { border: 1px solid #86efac; background: #ecfdf5; }
 
     @media (max-width: 575.98px) {
-        .module-card__body {
-            padding: 1rem;
-        }
+        .acta-entrega { padding: 1rem; }
+        .encabezado-firmas, .firma-guardada { align-items: stretch; flex-direction: column; }
+        .module-actions { flex-direction: column-reverse; .btn { width: 100%; } }
+    }
+}
 
-        .encabezado-firmas,
-        .firma-guardada {
-            align-items: stretch;
-            flex-direction: column;
-        }
-
-        .module-actions {
-            flex-direction: column-reverse;
-        }
-
-        .module-actions .btn {
-            width: 100%;
-        }
+@media print {
+    body.app {
+        background: #fff !important;
+        .menu-sidebar, .header-desktop, .header-mobile, .ransa-workspace-footer, .no-print { display: none !important; }
+        .page-container, .main-content, .section__content, .ransa-colaboradores, .ransa-dot-module, .acta-entrega { margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
     }
 }

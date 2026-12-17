@@ -4,6 +4,7 @@ include ("conexion.php");
 $id_usuario=$_SESSION["id"];
 $datos_usuario=$_SESSION["nombre"];
 $email=$_SESSION["email"];
+$es_administrador = ransaIsAdministrator($dbmy, $id_usuario);
 
 function renderRoleMenu($dbmy, $id_usuario, $mobile = false)
 {
@@ -29,7 +30,7 @@ function renderRoleMenu($dbmy, $id_usuario, $mobile = false)
 		echo '<li class="' . $item_class . '"><a class="' . $link_class . '" href="#"><i class="fa-solid fa-tachometer-alt" aria-hidden="true"></i>' . $role_name . '</a>';
 		echo '<ul class="' . $sub_list_class . '">';
 
-		$applications = $dbmy->Execute("select a.id, a.nombre, a.url from aplicaciones a, rol_aplicaciones r where r.cod_aplicacion=a.id and r.cod_rol=$role_id ORDER BY a.nombre");
+		$applications = $dbmy->Execute("select a.id, a.nombre, a.url from aplicaciones a, rol_aplicaciones r where r.cod_aplicacion=a.id and r.cod_rol=$role_id and not exists (select 1 from usuario_aplicaciones ua where ua.cod_usuario=$id_usuario and ua.cod_aplicacion=a.id and ua.permitido=0) ORDER BY a.nombre");
 		if (!$applications) {
 			echo '<li class="menu-load-error"><span>No se pudieron cargar las aplicaciones.</span></li>';
 		} else {
@@ -52,6 +53,21 @@ function renderRoleMenu($dbmy, $id_usuario, $mobile = false)
 		$roles->MoveNext();
 	}
 
+	$personal_apps = $dbmy->Execute("select a.id, a.nombre, a.url from aplicaciones a inner join usuario_aplicaciones ua on ua.cod_aplicacion=a.id and ua.cod_usuario=$id_usuario and ua.permitido=1 where not exists (select 1 from rol_usuarios ru inner join rol_aplicaciones ra on ra.cod_rol=ru.cod_rol where ru.cod_usuario=$id_usuario and ra.cod_aplicacion=a.id) order by a.nombre");
+	if (!$personal_apps) {
+		echo '<li class="menu-load-error">No se pudieron cargar las aplicaciones personales.</li>';
+	} elseif ($personal_apps->RecordCount() > 0) {
+		echo '<li class="' . $item_class . '"><a class="' . $link_class . '" href="#"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i>Aplicaciones personales</a><ul class="' . $sub_list_class . '">';
+		for ($i = 0, $count = $personal_apps->RecordCount(); $i < $count; $i++, $personal_apps->MoveNext()) {
+			$url = trim($personal_apps->fields['url']);
+			$path = parse_url($url, PHP_URL_PATH);
+			if (!$path || strcasecmp(basename($path), 'cambio.php') !== 0) {
+				echo '<li><a href="#" class="js-app-link ransa-app-link" data-app-url="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($personal_apps->fields['nombre'], ENT_QUOTES, 'UTF-8') . '</a></li>';
+			}
+		}
+		echo '</ul></li>';
+	}
+
 	echo '</ul>';
 }
 
@@ -70,7 +86,7 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
     <meta name="generator" content="CoolAdmin 3.5.0"/>
     <meta name="description" content="Sales pipeline dashboard with deals funnel, top reps, and source attribution."/>
-    <title>Aplicaciones Ransa</title>
+    <title>SIAC | Aplicaciones</title>
     <meta property="og:type" content="website"/>
     <meta property="og:title" content="Sales pipeline | CoolAdmin Bootstrap 5 Admin Dashboard"/>
     <meta property="og:description" content="Sales pipeline dashboard with deals funnel, top reps, and source attribution."/>
@@ -97,7 +113,7 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
       <header class="header-mobile d-block d-lg-none">
         <div class="header-mobile__bar">
           <div class="container-fluid">
-            <div class="header-mobile-inner"><a class="logo" href="contexto.php" aria-label="Ransa inicio"><img src="images/brand/ransa-mark.png" alt="Ransa"></a>
+            <div class="header-mobile-inner"><a class="logo siac-brand" href="contexto.php" aria-label="SIAC inicio"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-copy"><span class="logo-text">SIAC</span><span class="logo-subtitle">Sistema Integral de Aplicaciones de Colombia</span></span></a>
               <button class="hamburger hamburger--slider" type="button" aria-label="Toggle navigation"><span class="hamburger-box"><span class="hamburger-inner"></span></span></button>
             </div>
           </div>
@@ -108,7 +124,7 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
       </header>
 	  
       <aside class="menu-sidebar" id="main-sidebar">
-        <div class="logo"><a class="logo-link" href="contexto.php" aria-label="Ransa inicio"><img class="logo-mark" src="images/brand/ransa-mark.png" alt="" aria-hidden="true"><span class="logo-text">Ransa</span></a>
+        <div class="logo"><a class="logo-link siac-brand" href="contexto.php" aria-label="SIAC inicio"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-copy"><span class="logo-text">SIAC</span><span class="logo-subtitle">Sistema Integral de Aplicaciones de Colombia</span></span></a>
           <button class="sidebar-close js-sidebar-toggle" type="button" aria-label="Close navigation"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
         <div class="menu-sidebar__content js-scrollbar1">
@@ -125,7 +141,7 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
                 <button class="sidebar-toggle js-sidebar-toggle" type="button" aria-label="Abrir o cerrar el menú" aria-expanded="false" aria-controls="main-sidebar"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
                 <form class="form-header ransa-search-form tw-flex tw-items-center tw-w-full tw-min-w-0" role="search">
                   <i class="fa-solid fa-magnifying-glass form-header__icon" aria-hidden="true"></i>
-                  <input class="au-input au-input--xl" type="search" name="search" placeholder="Buscar roles o módulos…" aria-label="Buscar roles o módulos" autocomplete="off">
+                  <input class="au-input au-input--xl" type="search" name="search" placeholder="Buscar roles principales…" aria-label="Buscar roles principales" autocomplete="off">
                   <kbd class="form-header__hint" aria-hidden="true">Ctrl+K</kbd>
                 </form>
                 <div class="header-button tw-flex tw-items-center tw-justify-end">
@@ -143,6 +159,11 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
                           <div class="account-dropdown__item">
                             <a href="#" class="js-app-link js-account-app-link" data-app-url="cambio.php"><i class="fa-solid fa-key" aria-hidden="true"></i>Cambio de contraseña</a>
                           </div>
+                          <?php if ($es_administrador === true): ?>
+                          <div class="account-dropdown__item">
+                            <a href="#" class="js-app-link js-account-app-link" data-app-url="usuarios.php"><i class="fa-solid fa-user-plus" aria-hidden="true"></i>Crear usuario</a>
+                          </div>
+                          <?php endif; ?>
                         </div>
                         <div class="account-dropdown__footer">
                           <a href="salida.php"><i class="fa-solid fa-power-off" aria-hidden="true"></i>Cerrar sesión</a>
@@ -171,9 +192,10 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
 
 				<!-- Footer -->
 				<div class="row ransa-workspace-footer">
+          <img class="workspace-mascot" src="images/brand/siac-login-mascot.png" alt="" aria-hidden="true">
 					<div class="col-md-12">
 						<div class="copyright">
-							<p>Copyright © 2026 Ransa <a href="https://www.ransa.biz" rel="nofollow" target="_blank">Ransa</a>.</p>
+							<p>Copyright © 2026 SIAC.</p>
 						</div>
 					</div>
 				</div>
@@ -191,10 +213,10 @@ if (isset($_GET['fragment']) && $_GET['fragment'] === 'sidebar') {
     <script src="js/modern-plugins.js"></script>
 
     <!-- Arquitectura de Capas JS (Conexión, Lógica y Front/UI) -->
-    <script src="js/layers/connection.js"></script>
-    <script src="js/layers/logic.js"></script>
-    <script src="js/layers/ui.js"></script>
-    <script src="js/layers/legacy-bridges.js"></script>
-    <script src="js/layers/response-ui.js"></script>
+    <script src="js/layers/connection.js?v=<?php echo filemtime(__DIR__ . '/js/layers/connection.js'); ?>"></script>
+    <script src="js/layers/logic.js?v=<?php echo filemtime(__DIR__ . '/js/layers/logic.js'); ?>"></script>
+    <script src="js/layers/ui.js?v=<?php echo filemtime(__DIR__ . '/js/layers/ui.js'); ?>"></script>
+    <script src="js/layers/legacy-bridges.js?v=<?php echo filemtime(__DIR__ . '/js/layers/legacy-bridges.js'); ?>"></script>
+    <script src="js/layers/response-ui.js?v=<?php echo filemtime(__DIR__ . '/js/layers/response-ui.js'); ?>"></script>
   </body>
 </html>

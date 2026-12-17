@@ -1,0 +1,41 @@
+<section class="m-card ransa-dot-module" data-dot-module="solicitud" aria-labelledby="dot-solicitud-title">
+  <div class="m-card__header d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+    <div>
+      <h2 class="m-card__title fs-5 fw-bold mb-1" id="dot-solicitud-title">
+        <i class="fa-solid fa-vest-patches text-primary me-2" aria-hidden="true"></i>3. Necesidad de Dotación
+      </h2>
+      <p class="m-card__subtitle text-muted mb-0 small">Selecciona el colaborador y los elementos de dotación que requiere para aprobación.</p>
+    </div>
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="active-colab-badge">Sin colaborador seleccionado</span>
+  </div>
+
+  <!-- Filtro de colaboradores existentes (sin lista desplegable) -->
+  <div class="colab-picker mb-3" data-colab-picker>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <label class="form-label small fw-semibold mb-0" for="picker-search-solicitud">Filtrar colaborador (nombre o cédula)</label>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-picker-clear>Limpiar selección</button>
+    </div>
+    <div class="input-group input-group-sm">
+      <span class="input-group-text"><i class="fa-solid fa-magnifying-glass text-muted" aria-hidden="true"></i></span>
+      <input class="form-control" id="picker-search-solicitud" type="search" data-picker-input placeholder="Escribe nombre o cédula para asignar la solicitud...">
+    </div>
+    <div class="colab-picker__results" data-picker-results hidden></div>
+  </div>
+
+  <form id="form-solicitud" class="module-card p-3" novalidate>
+    <div class="row g-3 mb-3">
+      <div class="col-md-5"><label class="form-label fw-semibold" for="sol-vigencia">Vigencia</label><select class="form-select" id="sol-vigencia" name="vigencia_id" required></select></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="sol-talla-default">Talla sugerida</label><select class="form-select" id="sol-talla-default" name="talla_default"></select></div>
+      <div class="col-md-3"><label class="form-label fw-semibold" for="sol-filtro-elemento">Filtrar elementos</label><input class="form-control" id="sol-filtro-elemento" type="search" placeholder="Buscar prenda o EPP..."></div>
+    </div>
+    <div id="sol-catalogo-container" class="d-flex flex-column gap-3"></div>
+    <div class="mt-3"><label class="form-label fw-semibold" for="sol-observaciones">Observaciones</label><textarea class="form-control" id="sol-observaciones" name="observaciones" rows="2" maxlength="1000" placeholder="Notas para aprobación o entrega..."></textarea></div>
+    <div class="module-actions mt-3">
+      <button class="btn btn-primary" id="btn-guardar-solicitud" type="submit">
+        <i class="fa-solid fa-paper-plane me-1" aria-hidden="true"></i>Registrar Necesidad de Dotación
+      </button>
+    </div>
+  </form>
+
+  <div class="mt-3" id="form-message" role="status" aria-live="polite"></div>
+</section>
